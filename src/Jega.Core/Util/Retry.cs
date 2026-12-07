@@ -1,10 +1,8 @@
 namespace Jega.Core;
 
 /// <summary>
-/// Whether a call to a service is tried again, and after how long: a server error (Datafordeleren's WFS answers 500 now
-/// and then, and the same call works a moment later), no answer at all (a network blip, a timeout) and 429 (too many
-/// calls) pass; an answer that won't change (401, 403, 404 …) doesn't. Three tries in all. A call the user cancelled is
-/// never tried again: that is the caller's (SiteFetcher.Get).
+/// Whether a failed call to a service is tried again: a server error (Datafordeleren's WFS answers 500 now and then),
+/// no answer and 429 are; an answer that won't change (401, 403, 404 …) isn't. A cancelled call is RetryHandler's.
 /// </summary>
 public static class Retry
 {
@@ -14,9 +12,8 @@ public static class Retry
     private static readonly TimeSpan MaxWait = TimeSpan.FromSeconds(5);
 
     /// <summary>
-    /// After try $attempt (1 = the first) failed: how long to wait before the next, or null to give up. $status: the
-    /// HTTP status, null for no answer; $retryAfter: how long a 429 asked to wait, if it said. 1 s, then 2 s; a 429 as
-    /// asked, at most 5 s.
+    /// How long to wait after try $attempt (1 = the first) failed with $status (null: no answer), or null to give up.
+    /// 1 s, then 2 s; a 429 as its $retryAfter asked, at most 5 s.
     /// </summary>
     public static TimeSpan? Wait(int attempt, int? status, TimeSpan? retryAfter = null)
     {

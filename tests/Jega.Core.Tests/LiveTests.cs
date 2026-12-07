@@ -2,12 +2,9 @@ using Jega.Core;
 
 namespace Jega.Core.Tests;
 
-/// <summary>
-/// The whole pipe against the real services: address → lot → terrain CSV and site plan DXF, for the test case
-/// Skagens Museum (Brøndumsvej 4, 9990 Skagen), compared with what Jega fetched there before (Data/skagens-museum-*). Runs
-/// only with a Datafordeler key in the environment variable JEGA_DATAFORDELER_KEY (never in the code); without it the
-/// tests show as skipped. The files land in JEGA_LIVE_OUT (default: the temp folder) for a look in CAD.
-/// </summary>
+// The whole pipe against the real services, compared with the kept Data/skagens-museum-*. Needs a Datafordeler key in
+// JEGA_DATAFORDELER_KEY (never in the code), else skipped. The files land in JEGA_LIVE_OUT (default: the temp folder)
+// for a look in CAD.
 public class LiveTests
 {
     private static string Key => Environment.GetEnvironmentVariable("JEGA_DATAFORDELER_KEY")!;
@@ -21,7 +18,7 @@ public class LiveTests
         var hit = Assert.Single(hits, h => h.Text.StartsWith("Brøndumsvej 4,") && h.Text.Contains("9990"));
         var (text, x, y) = await fetcher.AddressPoint(hit.Id!);
         // 150 m round the lot, so the plan reaches the paths (STI) round the museum's garden.
-        var site = await fetcher.Fetch(x, y, text, siteplanMarginM: 150);
+        var site = await fetcher.Fetch(x, y, new(text, Language.Current), siteplanMarginM: 150);
         var (csv, dxf) = (site.Csv, site.Dxf);
         // The highest terrain along the house (2.96 in the stored data).
         Assert.InRange(site.HouseGroundMm ?? 0, 2800, 3100);
@@ -33,7 +30,7 @@ public class LiveTests
         // The terrain: the same grid as the stored one, point for point (the height model may be updated since, so the
         // elevations get a little slack).
         var grid = TerrainGrid.Parse(csv);
-        var reference = TerrainGrid.Load(Path.Combine(AppContext.BaseDirectory, "Data", "skagens-museum-terrain.csv"));
+        var reference = TerrainGrid.Load(Fixtures.DataPath("skagens-museum-terrain.csv"));
         Assert.Equal((reference.Nx, reference.Ny, reference.Step), (grid.Nx, grid.Ny, grid.Step));
         Assert.Equal((reference.X0, reference.Y0), (grid.X0, grid.Y0));
         var worst = Enumerable.Range(0, grid.Nx).SelectMany(i => Enumerable.Range(0, grid.Ny).Select(j => Math.Abs(grid[i, j] - reference[i, j]))).Max();
@@ -47,16 +44,16 @@ public class LiveTests
         Assert.Contains("0\nTEXT\n8\nSKELMAAL\n", dxf);
         Assert.Contains("0\nTEXT\n8\nKOTER\n", dxf);
         Assert.Contains("0\nTEXT\n8\nTAGKOTER\n", dxf);
-        Assert.NotEmpty(Surroundings.Parse(site.Surroundings).Roofs!);
+        Assert.NotEmpty(SurroundingsJson.Read(site.SurroundingsJson).Roofs!);
 
         // The context, as Context Buildings fetches it: the lot is too large for the load's own calls to take the whole
         // ring round it. The same buildings as the stored ones, each matched by its BBR id, with about the same ground
         // and top.
-        Assert.Null(site.Context);
-        var contextJson = await fetcher.FetchContext(x, y, site.LotMm.Select(p => new Point2(p.X, p.Y)).ToList());
+        Assert.Null(site.Context.ContextBuildings);
+        var contextJson = await fetcher.FetchContext(x, y, site.LotMm);
         File.WriteAllText(Path.Combine(outDir, "jega-skagens-museum-context.json"), contextJson);
         var context = Context.Parse(contextJson);
-        var stored = Context.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Data", "skagens-museum-context.json")));
+        var stored = Context.Parse(Fixtures.DataText("skagens-museum-context.json"));
         Assert.Equal(stored.Count(b => b.Own), context.Count(b => b.Own));
         Assert.InRange(context.Count, stored.Count - 3, stored.Count + 3);
         // Only buildings with a BBR id can be matched (sheds and the like have none).
@@ -67,12 +64,9 @@ public class LiveTests
         Assert.All(matched, p => Assert.InRange(p.c!.Base - p.r.Base, -300, 300));
     }
 
-    /// <summary>
-    /// Any address, for a look: JEGA_LIVE_ADDRESS (e.g. "Brøndumsvej 4, 9990 Skagen"), its first hit fetched as
-    /// Load from Address does and the files written to JEGA_LIVE_OUT as jega-live-*. JEGA_LIVE_EAVES=1: the roofs as
-    /// ridge over eaves; JEGA_LIVE_SETBACK: the setback line's distance, m. Nothing checked; without the address (or
-    /// the key) it shows as skipped.
-    /// </summary>
+    // For a look, nothing checked: JEGA_LIVE_ADDRESS's first hit fetched as Load from Address does, the files in
+    // JEGA_LIVE_OUT as jega-live-*. JEGA_LIVE_EAVES=1 labels the roofs ridge over eaves; JEGA_LIVE_SETBACK is the
+    // setback line's distance, m.
     [LiveFact("JEGA_DATAFORDELER_KEY", "JEGA_LIVE_ADDRESS")]
     public async Task Any_address_to_files()
     {
@@ -83,7 +77,7 @@ public class LiveTests
         var roofs = Environment.GetEnvironmentVariable("JEGA_LIVE_EAVES") == "1" ? SiteplanDxf.RoofLabels.Default with { RidgeOnly = false } : null;
         double? setback = double.TryParse(Environment.GetEnvironmentVariable("JEGA_LIVE_SETBACK"), System.Globalization.NumberStyles.Float,
             System.Globalization.CultureInfo.InvariantCulture, out var s) ? s : null;
-        var site = await fetcher.Fetch(x, y, text, setbackM: setback, roofLabels: roofs);
+        var site = await fetcher.Fetch(x, y, new(text, Language.Current, setback, RoofLabels: roofs));
         var outDir = Environment.GetEnvironmentVariable("JEGA_LIVE_OUT") is { Length: > 0 } o ? o : Path.GetTempPath();
         File.WriteAllText(Path.Combine(outDir, "jega-live-terrain.csv"), site.Csv);
         File.WriteAllText(Path.Combine(outDir, "jega-live-siteplan.dxf"), site.Dxf);
@@ -91,7 +85,6 @@ public class LiveTests
     }
 }
 
-/// <summary>A test that needs these environment variables: skipped, and said so, when one is missing or empty.</summary>
 public sealed class LiveFactAttribute : FactAttribute
 {
     public LiveFactAttribute(params string[] variables)

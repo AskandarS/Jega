@@ -22,4 +22,11 @@
     </EmbeddedResource>
   </ItemGroup>
 
+  <!-- The tests give ServiceHttp a handler of their own, so its retries and errors are tried without the net. The
+       survey (tools\SiteSurvey) calls the fetching's parts one by one, as the tests do. -->
+  <ItemGroup>
+    <InternalsVisibleTo Include="Jega.Core.Tests" />
+    <InternalsVisibleTo Include="Jega.SiteSurvey" />
+  </ItemGroup>
+
 </Project>

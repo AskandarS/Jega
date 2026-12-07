@@ -1,8 +1,18 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
-  <!-- Jega, the Revit side: ribbon, commands, storage in the model. Revit 2025 runs .NET 8 on x64. -->
+  <!-- Revit 2027 runs .NET 10, so it gets a build of its own; made only where the .NET 10 SDK and Revit 2027's API are,
+       elsewhere skipped without a word. -p:Jega2027=false leaves it out, -p:RevitDir2027 points elsewhere. -->
   <PropertyGroup>
-    <TargetFramework>net8.0-windows</TargetFramework>
+    <RevitDir2027 Condition="'$(RevitDir2027)' == ''">C:\Program Files\Autodesk\Revit 2027</RevitDir2027>
+    <Jega2027 Condition="'$(Jega2027)' == '' and Exists('$(RevitDir2027)\RevitAPI.dll') and '$(NETCoreSdkVersion)' != '' and $([MSBuild]::VersionGreaterThanOrEquals('$(NETCoreSdkVersion)', '10.0'))">true</Jega2027>
+  </PropertyGroup>
+
+  <!-- Jega, the Revit side: ribbon, commands, storage in the model. The .NET 8 build is for Revit 2025 and 2026, x64.
+       -->
+  <PropertyGroup>
+    <!-- TargetFrameworks only with two: a lone TargetFramework keeps the plain build exactly as it always was. -->
+    <TargetFramework Condition="'$(Jega2027)' != 'true'">net8.0-windows</TargetFramework>
+    <TargetFrameworks Condition="'$(Jega2027)' == 'true'">net8.0-windows;net10.0-windows</TargetFrameworks>
     <AssemblyName>Jega</AssemblyName>
     <UseWPF>true</UseWPF>
     <PlatformTarget>x64</PlatformTarget>
@@ -11,6 +21,8 @@
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <EnableDynamicLoading>true</EnableDynamicLoading>
     <RevitDir Condition="'$(RevitDir)' == ''">C:\Program Files\Autodesk\Revit 2025</RevitDir>
+    <RevitApiDir>$(RevitDir)</RevitApiDir>
+    <RevitApiDir Condition="'$(TargetFramework)' == 'net10.0-windows'">$(RevitDir2027)</RevitApiDir>
     <RevitAddins>$(AppData)\Autodesk\Revit\Addins\2025</RevitAddins>
     <!-- RevitAPI.dll's HintPath makes MSBuild see Revit's own System.Drawing and Microsoft.VisualBasic beside
          .NET's: harmless, Revit supplies them at run time. Kept as messages so warnings can stay errors. -->
@@ -20,14 +32,19 @@
   <ItemGroup>
     <!-- Revit loads its own copies: referenced, never copied to the output. -->
     <Reference Include="RevitAPI">
-      <HintPath>$(RevitDir)\RevitAPI.dll</HintPath>
+      <HintPath>$(RevitApiDir)\RevitAPI.dll</HintPath>
       <Private>false</Private>
     </Reference>
     <Reference Include="RevitAPIUI">
-      <HintPath>$(RevitDir)\RevitAPIUI.dll</HintPath>
+      <HintPath>$(RevitApiDir)\RevitAPIUI.dll</HintPath>
       <Private>false</Private>
     </Reference>
     <ProjectReference Include="..\Jega.Core\Jega.Core.csproj" />
+  </ItemGroup>
+
+  <!-- Fill and Numbers are Core's (Texts), the same in every file here as in Core. -->
+  <ItemGroup>
+    <Using Include="Jega.Core.Texts" Static="true" />
   </ItemGroup>
 
   <!-- The user-facing text (Resources/Strings.resx, English; Strings.<culture>.resx for a translation), as the typed
@@ -53,17 +70,29 @@
     user's ApplicationPlugins (Jega.bundle), which Revit 2025 and 2026 find themselves, one copy of the DLLs for both,
     each version's .addin pointing at them by a relative path (no user's folder in it). No PDBs. The add-in folder's
     Jega.addin of earlier deploys goes, or Revit would load Jega twice. Revit locks the DLL: with Revit open the copy
-    fails and the build says so.
+    fails and the build says so. Revit 2027's build (.NET 10), when there is one, runs this target too: its DLLs go
+    into Contents\2027\ beside its .addin, and only then does PackageContents.xml name R2027.
   -->
-  <Target Name="DeployAddin" AfterTargets="Build" Condition="'$(DeployToRevit)' == 'true'">
+  <Target Name="DeployAddin" AfterTargets="Build" Condition="'$(DeployToRevit)' == 'true' and '$(TargetFramework)' != ''">
     <PropertyGroup>
       <!-- tools\Pack.ps1 passes -p:BundleDir=<staging folder> to lay the bundle out for the installer instead. -->
       <BundleDir Condition="'$(BundleDir)' == ''">$(AppData)\Autodesk\ApplicationPlugins\Jega.bundle</BundleDir>
+      <Is2027Build>false</Is2027Build>
+      <Is2027Build Condition="'$(TargetFramework)' == 'net10.0-windows'">true</Is2027Build>
+      <DeployContents>$(BundleDir)\Contents</DeployContents>
+      <DeployContents Condition="$(Is2027Build)">$(BundleDir)\Contents\2027</DeployContents>
+      <AddinAssembly>..\$(TargetFileName)</AddinAssembly>
+      <AddinAssembly Condition="$(Is2027Build)">$(TargetFileName)</AddinAssembly>
+      <Components2027 Condition="'$(Jega2027)' == 'true'"><![CDATA[
+  <Components Description="Revit 2027">
+    <RuntimeRequirements OS="Win64" Platform="Revit" SeriesMin="R2027" SeriesMax="R2027" />
+    <ComponentEntry AppName="Jega" Version="$(Version)" ModuleName="./Contents/2027/Jega.addin" />
+  </Components>]]></Components2027>
       <AddinXml><![CDATA[<?xml version="1.0" encoding="utf-8"?>
 <RevitAddIns>
   <AddIn Type="Application">
     <Name>Jega</Name>
-    <Assembly>..\$(TargetFileName)</Assembly>
+    <Assembly>$(AddinAssembly)</Assembly>
     <AddInId>3f6d2a1e-8c47-4b95-9a0e-5d1c7e2b4f63</AddInId>
     <FullClassName>Jega.Revit.App</FullClassName>
     <VendorId>JEGA</VendorId>
@@ -82,7 +111,7 @@
   <Components Description="Revit 2026">
     <RuntimeRequirements OS="Win64" Platform="Revit" SeriesMin="R2026" SeriesMax="R2026" />
     <ComponentEntry AppName="Jega" Version="$(Version)" ModuleName="./Contents/2026/Jega.addin" />
-  </Components>
+  </Components>$(Components2027)
 </ApplicationPackage>]]></PackageXml>
     </PropertyGroup>
     <ItemGroup>
@@ -91,18 +120,22 @@
            PackageContents.xml there). -->
       <LegalFiles Include="$(MSBuildThisFileDirectory)..\..\LICENSE;$(MSBuildThisFileDirectory)..\..\NOTICE;$(MSBuildThisFileDirectory)..\..\DATA.md" />
     </ItemGroup>
-    <MakeDir Directories="$(BundleDir)\Contents\2025;$(BundleDir)\Contents\2026" />
-    <Copy SourceFiles="@(DeployFiles)" DestinationFiles="@(DeployFiles->'$(BundleDir)\Contents\%(RecursiveDir)%(Filename)%(Extension)')"
+    <MakeDir Condition="!$(Is2027Build)" Directories="$(BundleDir)\Contents\2025;$(BundleDir)\Contents\2026" />
+    <MakeDir Condition="$(Is2027Build)" Directories="$(DeployContents)" />
+    <Copy SourceFiles="@(DeployFiles)" DestinationFiles="@(DeployFiles->'$(DeployContents)\%(RecursiveDir)%(Filename)%(Extension)')"
           SkipUnchangedFiles="true" Retries="0" ContinueOnError="true" />
     <Error Condition="'$(MSBuildLastTaskResult)' == 'false'"
            Text="Jega not deployed: Revit has the add-in folder's DLL open. Close Revit and build again." />
-    <Copy SourceFiles="@(LegalFiles)" DestinationFolder="$(BundleDir)" SkipUnchangedFiles="true" />
-    <WriteLinesToFile File="$(BundleDir)\PackageContents.xml" Lines="$(PackageXml)" Overwrite="true" WriteOnlyWhenDifferent="true" />
-    <WriteLinesToFile File="$(BundleDir)\Contents\2025\Jega.addin" Lines="$(AddinXml)" Overwrite="true" WriteOnlyWhenDifferent="true" />
-    <WriteLinesToFile File="$(BundleDir)\Contents\2026\Jega.addin" Lines="$(AddinXml)" Overwrite="true" WriteOnlyWhenDifferent="true" />
-    <Delete Files="$(RevitAddins)\Jega.addin" />
-    <RemoveDir Directories="$(RevitAddins)\Jega" />
-    <Message Importance="high" Text="Jega → $(BundleDir) (Revit 2025 and 2026)" />
+    <!-- The bundle's root and the old-style deploy belong to the .NET 8 build; the two builds may run at once. -->
+    <Copy Condition="!$(Is2027Build)" SourceFiles="@(LegalFiles)" DestinationFolder="$(BundleDir)" SkipUnchangedFiles="true" />
+    <WriteLinesToFile Condition="!$(Is2027Build)" File="$(BundleDir)\PackageContents.xml" Lines="$(PackageXml)" Overwrite="true" WriteOnlyWhenDifferent="true" />
+    <WriteLinesToFile Condition="!$(Is2027Build)" File="$(BundleDir)\Contents\2025\Jega.addin" Lines="$(AddinXml)" Overwrite="true" WriteOnlyWhenDifferent="true" />
+    <WriteLinesToFile Condition="!$(Is2027Build)" File="$(BundleDir)\Contents\2026\Jega.addin" Lines="$(AddinXml)" Overwrite="true" WriteOnlyWhenDifferent="true" />
+    <WriteLinesToFile Condition="$(Is2027Build)" File="$(DeployContents)\Jega.addin" Lines="$(AddinXml)" Overwrite="true" WriteOnlyWhenDifferent="true" />
+    <Delete Condition="!$(Is2027Build)" Files="$(RevitAddins)\Jega.addin" />
+    <RemoveDir Condition="!$(Is2027Build)" Directories="$(RevitAddins)\Jega" />
+    <Message Condition="!$(Is2027Build)" Importance="high" Text="Jega → $(BundleDir) (Revit 2025 and 2026)" />
+    <Message Condition="$(Is2027Build)" Importance="high" Text="Jega → $(DeployContents) (Revit 2027)" />
   </Target>
 
 </Project>

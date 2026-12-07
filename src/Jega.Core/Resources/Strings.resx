@@ -24,43 +24,62 @@
   <!-- SiteFetcher: the services by name, the {0} of the failures below; MapData {0}: the layer (lots, buildings …) -->
   <data name="Fetch_AddressSearch" xml:space="preserve"><value>Address search</value></data>
   <data name="Fetch_AddressLookup" xml:space="preserve"><value>Address lookup</value></data>
+  <data name="Fetch_Ejerlav" xml:space="preserve"><value>Matriklen's ejerlav</value></data>
+  <data name="Fetch_CadastreLookup" xml:space="preserve"><value>Matriklen (parcel)</value></data>
+  <data name="Fetch_NoParcel" xml:space="preserve"><value>Matriklen has no parcel {0} in {1}. Check the number and the ejerlav on the cadastral map.</value></data>
   <data name="Fetch_MapData" xml:space="preserve"><value>Map data ({0})</value></data>
   <!-- Danmarks Adresseregister's house numbers round the lot, the name of that call in messages -->
   <data name="Fetch_Addresses" xml:space="preserve"><value>Addresses (street names and house numbers)</value></data>
   <data name="Fetch_Terrain" xml:space="preserve"><value>Terrain (Danmarks Højdemodel)</value></data>
 
   <!-- SiteFetcher: why nothing was fetched. {0}: the service (above); the rest as named by the text -->
-  <data name="Fetch_NoKey" xml:space="preserve"><value>No Datafordeler API key: enter yours in Settings (Data access).</value></data>
+  <data name="Fetch_NoKey" xml:space="preserve"><value>No Datafordeler API key: enter yours in Settings (Jega).</value></data>
   <data name="Fetch_NoLot" xml:space="preserve"><value>No lot (cadastral parcel) under the address point.</value></data>
+  <data name="Fetch_NoHouseNumber" xml:space="preserve"><value>{0}: no current house number at the address point of "{1}".</value></data>
+  <data name="Fetch_HouseNumberUnclear" xml:space="preserve"><value>{0}: several house numbers at the address point ({1}), none of them "{2}".</value></data>
   <data name="Fetch_LotTooLarge" xml:space="preserve"><value>The lot is too large for a terrain grid of {0:0.0} m ({1:N0} points; at most {2:N0}).</value></data>
-  <data name="Fetch_ContextTooLarge" xml:space="preserve"><value>The lot is too large for the context (over about 2 km across).</value></data>
-  <data name="Fetch_NotMapData" xml:space="preserve"><value>{0}: the service didn't answer with map data.</value></data>
-  <data name="Fetch_FeaturesCut" xml:space="preserve"><value>{0}: the service gave {1:N0} of {2:N0} features. Make the area round the lot smaller.</value></data>
-  <data name="Fetch_PartSize" xml:space="preserve"><value>{0}: a part came back {1} × {2} cells, not {3} × {4}.</value></data>
-  <data name="Fetch_NotGeoTiff" xml:space="preserve"><value>Terrain: the service didn't answer with a GeoTIFF.</value></data>
-  <data name="Fetch_GeoTiffLayout" xml:space="preserve"><value>Terrain: unexpected GeoTIFF layout.</value></data>
-  <data name="Fetch_GeoTiffShort" xml:space="preserve"><value>Terrain: the GeoTIFF is shorter than its size says.</value></data>
+  <data name="Fetch_ContextTooLarge" xml:space="preserve"><value>The lot is too large for the context (over about 3.4 km across).</value></data>
+  <!-- NotMapData to Http: the reason alone, "{0}: reason", no full stop; the advice goes after it (Fetch_Advice*), and
+       on the sheet the reason stands alone in brackets (Site_Down). TokenRefused and ProxyRefused give their own advice -->
+  <data name="Fetch_NotMapData" xml:space="preserve"><value>{0}: the service didn't answer with map data</value></data>
+  <data name="Fetch_FeaturesCut" xml:space="preserve"><value>{0}: the service gave {1:N0} of {2:N0} features</value></data>
+  <data name="Fetch_PartSize" xml:space="preserve"><value>{0}: a part came back {1} × {2} cells, not {3} × {4}</value></data>
+  <data name="Fetch_NotGeoTiff" xml:space="preserve"><value>Terrain: the service didn't answer with a GeoTIFF</value></data>
+  <data name="Fetch_GeoTiffLayout" xml:space="preserve"><value>Terrain: unexpected GeoTIFF layout</value></data>
+  <data name="Fetch_GeoTiffShort" xml:space="preserve"><value>Terrain: the GeoTIFF is shorter than its size says</value></data>
   <data name="Fetch_Hole" xml:space="preserve"><value>Terrain: a hole in the height data on the lot.</value></data>
   <!-- Status {1}: the service's own status, or NoStatus -->
-  <data name="Fetch_Status" xml:space="preserve"><value>{0}: the service answered {1}.</value></data>
+  <data name="Fetch_Status" xml:space="preserve"><value>{0}: the service answered {1}</value></data>
   <data name="Fetch_NoStatus" xml:space="preserve"><value>without a status</value></data>
-  <!-- Unreadable, NoAnswer {1}: the underlying error's message -->
-  <data name="Fetch_Unreadable" xml:space="preserve"><value>{0}: the service gave an answer Jega can't read ({1}).</value></data>
-  <data name="Fetch_NoAnswer" xml:space="preserve"><value>{0}: no answer ({1}). Check the internet connection.</value></data>
+  <!-- Unreadable and NoAnswer: what went wrong underneath goes to the log (FetchException.Detail) -->
+  <data name="Fetch_Unreadable" xml:space="preserve"><value>{0}: the service gave an answer Jega can't read</value></data>
+  <!-- JegaFault: a fault in Jega's own code while reading a source, not the service's; {0}: the source. Only on the sheet -->
+  <data name="Fetch_JegaFault" xml:space="preserve"><value>{0}: an unexpected error in Jega, not in the service; the details are in %APPDATA%\Jega\jega.log</value></data>
+  <data name="Fetch_NoAnswer" xml:space="preserve"><value>{0}: no answer (no internet connection, or the service is down)</value></data>
+  <!-- Timeout {1}: the seconds each try waited -->
+  <data name="Fetch_Timeout" xml:space="preserve"><value>{0}: timeout, the service took more than {1} s each time it was asked</value></data>
   <!-- KeyRefused, TokenRefused (Adressevælger's, not the key), Http {1}: the HTTP status code -->
-  <data name="Fetch_KeyRefused" xml:space="preserve"><value>{0}: the key was refused (HTTP {1}). If it was just made, it can take up to 15 minutes before it works. Otherwise check it in Settings (Data access).</value></data>
-  <data name="Fetch_TokenRefused" xml:space="preserve"><value>{0}: Adressevælger refused the token (HTTP {1}). Your Datafordeler key isn't the problem. If you have a token of your own, enter it in Settings (Data access, Advanced).</value></data>
+  <data name="Fetch_KeyRefused" xml:space="preserve"><value>{0}: the key was refused, HTTP {1}; a new key can take up to 15 minutes to work</value></data>
+  <data name="Fetch_TokenRefused" xml:space="preserve"><value>{0}: Adressevælger refused the token (HTTP {1}). Your Datafordeler key isn't the problem. If you have a token of your own, enter it in Settings (Jega, Advanced).</value></data>
   <!-- SiteFetcher: the address field has left Adressevælger for Danmarks Adresseregister (AddressFallback); {0}: why,
        "400, unknown token" (the HTTP status and Fetch_FallbackWhy*) or "no answer". Shown under the field once, in the
        receipt after Load from Address and in Test -->
   <data name="Fetch_AddressFallback" xml:space="preserve"><value>Adressevælger couldn't be used ({0}); searching via Datafordeleren now.</value></data>
-  <!-- Why, by Adressevælger's answer: 400, 401/403, 404, no answer -->
+  <!-- Why, by Adressevælger's answer: 400, 401/403, 404, 5xx, no answer -->
   <data name="Fetch_FallbackWhyUnknownToken" xml:space="preserve"><value>unknown token</value></data>
   <data name="Fetch_FallbackWhyRefused" xml:space="preserve"><value>the token was refused</value></data>
   <data name="Fetch_FallbackWhyGone" xml:space="preserve"><value>the service is gone</value></data>
+  <data name="Fetch_FallbackWhyServerError" xml:space="preserve"><value>server error</value></data>
   <data name="Fetch_FallbackWhyNoAnswer" xml:space="preserve"><value>no answer</value></data>
   <data name="Fetch_ProxyRefused" xml:space="preserve"><value>{0}: your network (proxy) refused the connection (HTTP 407). It isn't the key. Ask your IT department for access to datafordeler.dk and adressevaelger.dk.</value></data>
-  <data name="Fetch_Http" xml:space="preserve"><value>{0}: HTTP {1}.</value></data>
+  <data name="Fetch_Http" xml:space="preserve"><value>{0}: the service answered with an error, HTTP {1}</value></data>
+  <!-- FetchAdvice: the advice after the reason, "{part}: {reason}. {advice}". Again: no answer, timeout, 5xx; Key:
+       401/403; Changed: another status, an unreadable answer; Jega: Jega's own fault. Stored_NotKept: a part the model lacks -->
+  <data name="Fetch_AdviceAgain" xml:space="preserve"><value>Try Load from Address again in a little while.</value></data>
+  <data name="Fetch_AdviceKey" xml:space="preserve"><value>Check the key under Settings › Jega.</value></data>
+  <data name="Fetch_AdviceChanged" xml:space="preserve"><value>Please report it; the service may have changed.</value></data>
+  <data name="Fetch_AdviceJega" xml:space="preserve"><value>The details are in jega.log; please report it.</value></data>
+  <data name="Stored_NotKept" xml:space="preserve"><value>not kept in the model – run Load from Address again</value></data>
 
   <!-- SiteFetcher.Test, Settings' "Test key": each service tried, and why one wasn't -->
   <data name="Fetch_TestMapData" xml:space="preserve"><value>Datafordeler: map data</value></data>
@@ -79,13 +98,19 @@
   <data name="Grid_OffGrid" xml:space="preserve"><value>The point {0:0.000}, {1:0.000} m is not on the grid.</value></data>
   <data name="Grid_Duplicate" xml:space="preserve"><value>The point {0:0.000}, {1:0.000} m is in the file more than once.</value></data>
   <data name="Grid_Holes" xml:space="preserve"><value>The grid has holes: {0} points, but {1} × {2} = {3} expected.</value></data>
+  <data name="Grid_TooLarge" xml:space="preserve"><value>The grid is {0} × {1} points, more than Jega reads ({2:N0}).</value></data>
+  <data name="Grid_Damaged" xml:space="preserve"><value>The terrain stored in the model is damaged, or from a newer Jega.</value></data>
+  <data name="Stored_Damaged" xml:space="preserve"><value>What the model keeps here is damaged, or from a newer Jega.</value></data>
+  <data name="Stored_TooLarge" xml:space="preserve"><value>Too large to keep in the model: {0:N0} MB, where Jega keeps at most {1:N0} MB. Nothing was saved; what the model had stays.</value></data>
 
   <!-- EdgeLevels (the lot boundary's elevations) and LineLevels (Terrain Line): off the terrain grid. Partly {0} of
-       {1}: the sampled points outside, and all of them -->
+       {1}: the sampled points outside, and all of them. High/Low (LineLabels): before the highest and lowest -->
   <data name="Edge_Outside" xml:space="preserve"><value>The edge is entirely outside the terrain grid.</value></data>
   <data name="Edge_Partly" xml:space="preserve"><value>The edge is partly outside the terrain grid ({0} of {1} points).</value></data>
-  <data name="Line_Outside" xml:space="preserve"><value>The line is entirely outside the terrain grid.</value></data>
-  <data name="Line_Partly" xml:space="preserve"><value>The line is partly outside the terrain grid ({0} of {1} points).</value></data>
+  <data name="Line_Outside" xml:space="preserve"><value>No levels: the line lies entirely outside the terrain in the model, {2:'up to '0.0' m';;'less than 0.1 m'} from it. Draw it on the lot or close to it.</value></data>
+  <data name="Line_Partly" xml:space="preserve"><value>No levels: {0} of {1} points of the line lie outside the terrain in the model, {2:'up to '0.0' m';;'less than 0.1 m'} from it. Move the line onto the terrain.</value></data>
+  <data name="Line_High" xml:space="preserve"><value>HIGH</value></data>
+  <data name="Line_Low" xml:space="preserve"><value>LOW</value></data>
 
   <!-- Context: why the buildings stored in the model can't be read -->
   <data name="Context_NotJson" xml:space="preserve"><value>The stored context isn't valid JSON.</value></data>
@@ -101,6 +126,7 @@
   <data name="Options_Thickness" xml:space="preserve"><value>Thickness: 10 to 5000 mm.</value></data>
   <data name="Options_InteriorStep" xml:space="preserve"><value>Point spacing inside the lot: 400 to 10000 mm (the terrain grid is 400 mm).</value></data>
   <data name="Options_EdgeStep" xml:space="preserve"><value>Point spacing along the lot boundary: 100 to 10000 mm.</value></data>
+  <data name="Options_MaxPoints" xml:space="preserve"><value>Most points in the Toposolid: 1000 to 100000.</value></data>
   <data name="Options_CrossSize" xml:space="preserve"><value>Elevation cross size: 0.5 to 10 mm on paper.</value></data>
   <data name="Options_LabelText" xml:space="preserve"><value>Label text size: 1 to 10 mm on paper.</value></data>
   <data name="Options_ZeroTerrainAt" xml:space="preserve"><value>Terrain point on a level: the lowest or highest point, the average, the address point or the highest along the house.</value></data>
@@ -165,9 +191,18 @@
   <!-- A note under the drawing when covers or gullies are on it -->
   <data name="Drawing_NoteManholes" xml:space="preserve"><value>Manhole covers and gullies: GeoDanmark, seen from the air; the level is the cover's. Utilities are not shown; utility information is obtained from LER before excavation (Danish LER Act § 7).</value></data>
   <data name="Drawing_RowHouseNumber" xml:space="preserve"><value>House number</value></data>
+  <data name="Drawing_CreditBbr" xml:space="preserve"><value>Building numbers from the Building and Housing Register (BBR).</value></data>
+  <data name="Drawing_KeyBuildingNumbers" xml:space="preserve"><value>BUILDING NUMBERS (BBR)</value></data>
+  <data name="Drawing_KeyBuildingNumbersMissing" xml:space="preserve"><value>{0} building(s) too small for their number here; see BBR.</value></data>
+  <data name="Drawing_NoteBuildingNumbers" xml:space="preserve"><value>Building numbers: BBR's, shown in the key by the scale bar. A building without a number has no link to BBR in GeoDanmark.</value></data>
+  <data name="Drawing_NoteBuildingNumbersNoKey" xml:space="preserve"><value>{0} buildings with a BBR number; see BBR.</value></data>
   <data name="Drawing_RowStreetName" xml:space="preserve"><value>Street name</value></data>
-  <!-- A note under the drawing when street names or house numbers are on it -->
+  <!-- A note under the drawing when street names and house numbers are on it -->
   <data name="Drawing_NoteAddresses" xml:space="preserve"><value>Street names and house numbers: Danmarks Adresseregister. A house number stands in the building its address belongs to; without one, at its address point.</value></data>
+  <!-- The same note when only the house numbers are on it (the street names left out) -->
+  <data name="Drawing_NoteHouseNumbers" xml:space="preserve"><value>House numbers: Danmarks Adresseregister. A house number stands in the building its address belongs to; without one, at its address point.</value></data>
+  <!-- The same note when only the street names are on it (the house numbers left out) -->
+  <data name="Drawing_NoteStreetNames" xml:space="preserve"><value>Street names: Danmarks Adresseregister.</value></data>
   <!-- The legend's vegetation group and rows, and the note under the drawing when trees or hedges are on it -->
   <data name="Drawing_GroupVegetation" xml:space="preserve"><value>VEGETATION</value></data>
   <data name="Drawing_RowTrees" xml:space="preserve"><value>Tree; tree group and wood as outlines</value></data>
@@ -184,4 +219,341 @@
 
   <!-- MachineOptions: this PC's settings file can't be read. {0}: its path, {1}: the underlying error's message -->
   <data name="Machine_Unreadable" xml:space="preserve"><value>This PC's settings ({0}) can't be read: {1}</value></data>
+
+  <!-- Grunden (Site/SiteSheetBuilder, Site/SiteRules): the fact sheet and its OBS lines. Danish proper names (Plandata, Matriklen, BBR, Danmarks Højdemodel, DVR90) stay. -->
+  <data name="Site_Credit" xml:space="preserve"><value>Sources: Adressevælger (Klimadatastyrelsen), Plandata.dk (the Danish Agency for Planning and Rural Affairs and the municipalities) and Datafordeleren: the Building and Housing Register (BBR) and Matriklen (Geodatastyrelsen). Indicative: check in the sources; the plan's PDF is what counts.</value></data>
+  <data name="Site_NoteProperty" xml:space="preserve"><value>BBR and the cadastre, indicative – check in the sources.</value></data>
+
+  <!-- The window's and Copy's own words about the sheet (SiteSheetText). FetchedAt {0}: date and time -->
+  <data name="Site_GroupPermit" xml:space="preserve"><value>NB</value></data>
+  <data name="Site_GroupCheck" xml:space="preserve"><value>Info</value></data>
+  <data name="Site_GroupKnow" xml:space="preserve"><value>Info</value></data>
+  <data name="Site_ObsTitle" xml:space="preserve"><value>Notes ({0})</value></data>
+  <data name="Site_NoObs" xml:space="preserve"><value>Nothing to note in the registers Jega checks – still read the local plan.</value></data>
+  <data name="Site_LabelLinks" xml:space="preserve"><value>Links</value></data>
+  <data name="Site_Details" xml:space="preserve"><value>Details</value></data>
+  <data name="Site_FetchedAt" xml:space="preserve"><value>Fetched {0}.</value></data>
+
+  <!-- The sections. Hint*: the folded section's header, after its title -->
+  <data name="Site_SectionOverview" xml:space="preserve"><value>Summary</value></data>
+  <data name="Site_SectionPlans" xml:space="preserve"><value>Plans</value></data>
+  <data name="Site_SectionProperty" xml:space="preserve"><value>Lot and property</value></data>
+  <data name="Site_SectionBuildings" xml:space="preserve"><value>Buildings</value></data>
+  <data name="Site_SectionCases" xml:space="preserve"><value>Open building cases</value></data>
+  <data name="Site_SectionRoofsTerrain" xml:space="preserve"><value>Roofs and terrain</value></data>
+  <data name="Site_SectionArchive" xml:space="preserve"><value>Existing drawings</value></data>
+  <data name="Site_HintPlans" xml:space="preserve"><value>framework, local plan, proposals</value></data>
+  <data name="Site_HintProperty" xml:space="preserve"><value>cadastre, BFE, ownership</value></data>
+  <data name="Site_HintRoofsTerrain" xml:space="preserve"><value>indicative, Danmarks Højdemodel</value></data>
+  <data name="Site_HintArchive" xml:space="preserve"><value>building case archive</value></data>
+
+  <!-- Where an OBS line comes from -->
+  <data name="Site_SrcPlandata" xml:space="preserve"><value>Plandata.dk</value></data>
+  <data name="Site_SrcBbr" xml:space="preserve"><value>BBR</value></data>
+  <data name="Site_SrcMat" xml:space="preserve"><value>Cadastre</value></data>
+  <data name="Site_SrcDar" xml:space="preserve"><value>DAR</value></data>
+  <data name="Site_SrcBbrMat" xml:space="preserve"><value>BBR and the cadastre</value></data>
+
+  <!-- The labels in front of the lines -->
+  <data name="Site_LabelPlans" xml:space="preserve"><value>Plans</value></data>
+  <data name="Site_LabelZone" xml:space="preserve"><value>Zone</value></data>
+  <data name="Site_LabelPlan" xml:space="preserve"><value>Local plan</value></data>
+  <data name="Site_LabelFrame" xml:space="preserve"><value>Municipal plan framework</value></data>
+  <data name="Site_LabelMax" xml:space="preserve"><value>Max. building</value></data>
+  <data name="Site_MaxRatio" xml:space="preserve"><value>plot ratio {0}</value></data>
+  <data name="Site_MaxHeight" xml:space="preserve"><value>height {0}</value></data>
+  <data name="Site_LabelMaxRatio" xml:space="preserve"><value>Max. plot ratio</value></data>
+  <data name="Site_LabelMaxStoreys" xml:space="preserve"><value>Max. storeys</value></data>
+  <data name="Site_LabelMaxHeight" xml:space="preserve"><value>Max. height</value></data>
+  <data name="Site_LabelLot" xml:space="preserve"><value>Lot</value></data>
+  <data name="Site_LabelBuildings" xml:space="preserve"><value>Buildings</value></data>
+  <data name="Site_LabelWater" xml:space="preserve"><value>Drainage and water</value></data>
+  <data name="Site_LabelOwner" xml:space="preserve"><value>Ownership</value></data>
+  <data name="Site_LabelCases" xml:space="preserve"><value>Building cases</value></data>
+  <data name="Site_LabelObs" xml:space="preserve"><value>NB</value></data>
+  <data name="Site_LabelMunicipality" xml:space="preserve"><value>Municipality</value></data>
+  <data name="Site_LabelBfe" xml:space="preserve"><value>BFE no.</value></data>
+  <data name="Site_LabelNoteExtent" xml:space="preserve"><value>Note on extent</value></data>
+  <data name="Site_LabelNoteUse" xml:space="preserve"><value>Note on use</value></data>
+  <data name="Site_LabelExtras" xml:space="preserve"><value>Proposals and guidelines</value></data>
+  <data name="Site_LabelUse" xml:space="preserve"><value>Use</value></data>
+  <data name="Site_LabelDocument" xml:space="preserve"><value>Document</value></data>
+  <data name="Site_LabelCadastre" xml:space="preserve"><value>Cadastre</value></data>
+  <data name="Site_LabelFloors" xml:space="preserve"><value>Floors</value></data>
+  <data name="Site_LabelLotTerrain" xml:space="preserve"><value>The lot</value></data>
+  <data name="Site_LabelHouseTerrain" xml:space="preserve"><value>At the house</value></data>
+
+  <!-- A source that couldn't be had. Down {0}: why, the service's own message. PlansDown*, BbrDown* {0}: Down or DownNoWhy -->
+  <data name="Site_Down" xml:space="preserve"><value>couldn't be fetched ({0})</value></data>
+  <data name="Site_DownNoWhy" xml:space="preserve"><value>couldn't be fetched</value></data>
+  <data name="Site_PlansDownOverview" xml:space="preserve"><value>Plandata.dk {0} – look it up on plandata.dk.</value></data>
+  <data name="Site_PlansDown" xml:space="preserve"><value>Plandata.dk {0}. Look the address up on plandata.dk.</value></data>
+  <data name="Site_BbrDownOverview" xml:space="preserve"><value>{0} – look it up on bbr.dk.</value></data>
+  <data name="Site_BbrDown" xml:space="preserve"><value>{0}. Look the property up on bbr.dk.</value></data>
+  <data name="Site_FloorsDown" xml:space="preserve"><value>{0} – a used attic and a basement are not included.</value></data>
+
+  <!-- Values the data doesn't give, and the units. Code, UseCode {0}: BBR's code -->
+  <data name="Site_Unknown" xml:space="preserve"><value>unknown</value></data>
+  <data name="Site_UnknownArea" xml:space="preserve"><value>no area in BBR</value></data>
+  <data name="Site_UnknownUse" xml:space="preserve"><value>use unknown</value></data>
+  <data name="Site_NotInPlandata" xml:space="preserve"><value>not given in Plandata.dk</value></data>
+  <data name="Site_RatioFromSubarea" xml:space="preserve"><value>{0} (subarea {1})</value></data>
+  <data name="Site_NotRegistered" xml:space="preserve"><value>not registered</value></data>
+  <data name="Site_FloorAreaNotRegistered" xml:space="preserve"><value>floor area not registered</value></data>
+  <data name="Site_NoLink" xml:space="preserve"><value>no link</value></data>
+  <data name="Site_Code" xml:space="preserve"><value>code {0}</value></data>
+  <data name="Site_UseCode" xml:space="preserve"><value>use code {0}</value></data>
+  <data name="Site_Percent" xml:space="preserve"><value>{0}%</value></data>
+  <data name="Site_Metres" xml:space="preserve"><value>{0} m</value></data>
+  <data name="Site_Storey" xml:space="preserve"><value>{0} storey</value></data>
+  <data name="Site_Storeys" xml:space="preserve"><value>{0} storeys</value></data>
+
+  <!-- Plandata. SourceSubarea, SourceFrame: {0} the plan's number, {1} the subarea's. LocalPlanHeading {0} number, {1}
+       name, {2} adopted. Subarea {0} number, {1} use, {2} plot ratio. FrameLine, ProposalLine, ProposalHeading {0} the
+       plan's number and name; ProposalHeading {1} the date it was put forward -->
+  <data name="Site_FrameLine" xml:space="preserve"><value>Municipal plan framework {0}</value></data>
+  <data name="Site_ProposalLine" xml:space="preserve"><value>local plan proposal {0}</value></data>
+  <data name="Site_ProposalHeading" xml:space="preserve"><value>Local plan proposal {0}, published {1:yyyy-MM-dd}</value></data>
+  <data name="Site_ProposalHeadingNoDate" xml:space="preserve"><value>Local plan proposal {0}</value></data>
+  <data name="Site_ProposalDocument" xml:space="preserve"><value>The proposal's provisions are in the document: {0}</value></data>
+  <data name="Site_LinkProposal" xml:space="preserve"><value>Local plan proposal {0}</value></data>
+  <data name="Site_LabelPreservation" xml:space="preserve"><value>On preservation</value></data>
+  <data name="Site_GuidelinesHeading" xml:space="preserve"><value>Municipal plan guidelines at the address</value></data>
+  <data name="Site_GuidelineFlooding" xml:space="preserve"><value>Area at risk of flooding or erosion</value></data>
+  <data name="Site_GuidelineCulture" xml:space="preserve"><value>Valuable cultural environment</value></data>
+  <data name="Site_SourceSubarea" xml:space="preserve"><value>local plan {0}, subarea {1}</value></data>
+  <data name="Site_SourceFrame" xml:space="preserve"><value>municipal plan framework {0}</value></data>
+  <data name="Site_NoLocalPlan" xml:space="preserve"><value>No local plan in Plandata.dk at the site</value></data>
+  <data name="Site_NoFrame" xml:space="preserve"><value>No municipal plan framework in Plandata.dk at the site</value></data>
+  <data name="Site_LocalPlanSubareas" xml:space="preserve"><value>, subarea {0}</value></data>
+  <data name="Site_LocalPlanAdopted" xml:space="preserve"><value>, adopted {0:yyyy-MM-dd}</value></data>
+  <data name="Site_LocalPlanHeading" xml:space="preserve"><value>{0}, adopted {1:yyyy-MM-dd}</value></data>
+  <data name="Site_LocalPlanHeadingNoDate" xml:space="preserve"><value>{0}, adoption date unknown</value></data>
+  <data name="Site_LocalPlanName" xml:space="preserve"><value>Local plan {0}</value></data>
+  <data name="Site_Subarea" xml:space="preserve"><value>Subarea {0}: {1}; plot ratio {2}</value></data>
+  <data name="Site_LocalPlanDocument" xml:space="preserve"><value>The local plan's own provisions are in the document: {0}</value></data>
+  <data name="Site_LinkLocalPlan" xml:space="preserve"><value>Local plan {0}</value></data>
+  <data name="Site_LinkFrame" xml:space="preserve"><value>Municipal plan framework {0}</value></data>
+  <data name="Site_MapLink" xml:space="preserve"><value>Map</value></data>
+
+  <!-- The cadastre. {0} the parcel numbers, {1} the ejerlav, last the lot area -->
+  <data name="Site_LotOverview" xml:space="preserve"><value>cad. no. {0}, {1}, {2}</value></data>
+  <data name="Site_LotOverviewNoEjerlav" xml:space="preserve"><value>cad. no. {0}, {1}</value></data>
+  <data name="Site_ParcelsMore" xml:space="preserve"><value>{0} and others ({1} parcels)</value></data>
+  <data name="Site_NoLotOverview" xml:space="preserve"><value>no cadastral parcel found for the address</value></data>
+  <data name="Site_Cadastre" xml:space="preserve"><value>{0}, {1} · Lot area: {2}</value></data>
+  <data name="Site_CadastreNoEjerlav" xml:space="preserve"><value>{0} · Lot area: {1}</value></data>
+  <data name="Site_NoLot" xml:space="preserve"><value>No cadastral parcel found for the address.</value></data>
+  <data name="Site_OfWhichRoad" xml:space="preserve"><value>, of which road area {0}</value></data>
+  <data name="Site_Bfe" xml:space="preserve"><value>BFE no. {0}</value></data>
+  <data name="Site_BfeDetail" xml:space="preserve"><value>{0} (real property)</value></data>
+  <data name="Site_OwnerNone" xml:space="preserve"><value>not registered in BBR</value></data>
+  <data name="Site_LinkTinglysning" xml:space="preserve"><value>Tinglysning (easements)</value></data>
+  <data name="Site_LinkTinglysningBfe" xml:space="preserve"><value>Tinglysning (BFE {0})</value></data>
+
+  <!-- The buildings. BuildingName {0} use, {1} BBR number; BuildingHeading {0} number, {1} use; UnderConstruction {0}
+       the name or heading. Built, Extended {0} the year. Areas {0} built area, {1} floor area. Wall, Roof, Heating {0}
+       BBR's text in lower case; HeatingFuel {1} the fuel -->
+  <data name="Site_NoBuildingsOverview" xml:space="preserve"><value>none registered in BBR</value></data>
+  <data name="Site_NoBuildings" xml:space="preserve"><value>No buildings registered in BBR on the lot.</value></data>
+  <data name="Site_BuildingName" xml:space="preserve"><value>{0} (building {1})</value></data>
+  <data name="Site_BuildingHeading" xml:space="preserve"><value>Building {0}: {1}</value></data>
+  <data name="Site_UnderConstruction" xml:space="preserve"><value>{0} – under construction</value></data>
+  <data name="Site_Built" xml:space="preserve"><value>, built {0}</value></data>
+  <data name="Site_BuiltUnknown" xml:space="preserve"><value>, year built unknown</value></data>
+  <data name="Site_Extended" xml:space="preserve"><value> (altered/extended {0})</value></data>
+  <data name="Site_Areas" xml:space="preserve"><value>Built area {0}, floor area {1}</value></data>
+  <data name="Site_Attic" xml:space="preserve"><value> + used attic {0}</value></data>
+  <!-- Basement {0} BBR's whole basement; BasementPart {1} its part with the ceiling less than 1.25 m above the terrain -->
+  <data name="Site_Basement" xml:space="preserve"><value>, basement {0}</value></data>
+  <data name="Site_BasementLow" xml:space="preserve"><value>, basement {0} with its ceiling less than 1.25 m above the terrain</value></data>
+  <data name="Site_BasementPart" xml:space="preserve"><value>, basement {0}, of which {1} with its ceiling less than 1.25 m above the terrain</value></data>
+  <data name="Site_BuildingsCount" xml:space="preserve"><value>{0} buildings · largest: {1}</value></data>
+  <data name="Site_NoOpenCases" xml:space="preserve"><value>None open</value></data>
+  <data name="Site_DrainageNone" xml:space="preserve"><value>drainage not registered in BBR</value></data>
+  <data name="Site_WaterNone" xml:space="preserve"><value>water not registered in BBR</value></data>
+  <data name="Site_WaterOthers" xml:space="preserve"><value> (other values on the other buildings – see Buildings)</value></data>
+  <data name="Site_Drainage" xml:space="preserve"><value>drainage {0}</value></data>
+  <data name="Site_Water" xml:space="preserve"><value>water {0}</value></data>
+  <data name="Site_Fibercement" xml:space="preserve"><value>fibre cement (may contain asbestos)</value></data>
+  <data name="Site_NotesLine" xml:space="preserve"><value>BBR note: "{0}"</value></data>
+  <data name="Site_Wall" xml:space="preserve"><value>walls {0}</value></data>
+  <data name="Site_Roof" xml:space="preserve"><value>roof {0}</value></data>
+  <data name="Site_Heating" xml:space="preserve"><value>heating {0}</value></data>
+  <data name="Site_HeatingFuel" xml:space="preserve"><value>heating {0} ({1})</value></data>
+  <data name="Site_IntegratedGarage" xml:space="preserve"><value>built-in garage {0}</value></data>
+  <data name="Site_IntegratedCarport" xml:space="preserve"><value>built-in carport {0}</value></data>
+  <data name="Site_IntegratedShed" xml:space="preserve"><value>built-in shed {0}</value></data>
+  <data name="Site_Covered" xml:space="preserve"><value>covered {0}</value></data>
+
+  <!-- The open building cases. CaseLine {0} the case's number, {1} what it changes, {2} its state. CaseBuilding {0}
+       the BBR number; CaseDemolished {0} CaseBuilding; CaseChanged {1} today's floor area, {2} the case's; CaseNew {0}
+       the use, {1} the area. CaseStarted, CasePermit {0} the date -->
+  <data name="Site_CaseLine" xml:space="preserve"><value>{0} – {1} ({2})</value></data>
+  <data name="Site_CaseNoNumber" xml:space="preserve"><value>Building case</value></data>
+  <data name="Site_CaseBuilding" xml:space="preserve"><value>building {0}</value></data>
+  <data name="Site_CaseSomeBuilding" xml:space="preserve"><value>a building</value></data>
+  <data name="Site_CaseDemolished" xml:space="preserve"><value>{0} to be demolished</value></data>
+  <data name="Site_CaseChanged" xml:space="preserve"><value>{0}: {1} today, the case states {2}</value></data>
+  <data name="Site_CaseChangedNoArea" xml:space="preserve"><value>{0} changes, no area in BBR</value></data>
+  <data name="Site_CasesMore" xml:space="preserve"><value>and {0} more – see Open building cases</value></data>
+  <data name="Site_AreaNegative" xml:space="preserve"><value>{0} (negative in BBR)</value></data>
+  <data name="Site_CaseNew" xml:space="preserve"><value>new building: {0}, {1}</value></data>
+  <data name="Site_CaseStarted" xml:space="preserve"><value>started {0:yyyy-MM-dd}</value></data>
+  <data name="Site_CasePermit" xml:space="preserve"><value>permit {0:yyyy-MM-dd}, not started</value></data>
+  <data name="Site_CaseNoPermit" xml:space="preserve"><value>no permit yet</value></data>
+
+  <!-- The OBS lines. NoteCases … NoteEjerlav {0}: Down. ProtectionWhole/Part {0} the protection's name,
+       {1} its area, {2} the lot's. RoadArea {0} the road area. SeveralParcels {0} how many. Agricultural {0} the
+       notering. Unchecked {0} the Check* that couldn't be made, by comma. Integrated {0} the area -->
+  <data name="Site_ZoneNone" xml:space="preserve"><value>No zone in Plandata.dk – probably rural zone (landzone)</value></data>
+  <data name="Site_ObsLandzone" xml:space="preserve"><value>Rural zone (landzone) – building usually needs a rural zone permit.</value></data>
+  <data name="Site_ObsLandzoneProbable" xml:space="preserve"><value>No zone in Plandata.dk's zone map – probably rural zone (landzone), where building usually needs a rural zone permit. Check the zone with the municipality.</value></data>
+  <data name="Site_ObsSummerhouse" xml:space="preserve"><value>Summer house area – special rules for size and plot ratio.</value></data>
+  <data name="Site_ObsProposal" xml:space="preserve"><value>Local plan proposal {0} at the site – while the proposal applies, nothing may be built that anticipates it (§ 17 of the Planning Act, planloven). Read the proposal.</value></data>
+  <data name="Site_ObsProposalDated" xml:space="preserve"><value>Local plan proposal {0}, published {1:yyyy-MM-dd}, at the site – while the proposal applies, nothing may be built that anticipates it (§ 17 of the Planning Act, planloven). Read the proposal.</value></data>
+  <data name="Site_ObsProposalOld" xml:space="preserve"><value>Local plan proposal {0}, published {1:yyyy-MM-dd}, is still in Plandata.dk – the ban in § 17 of the Planning Act lasts a year at most; check whether the plan was adopted or dropped.</value></data>
+  <data name="Site_ObsExtrasDown" xml:space="preserve"><value>Local plan proposals, flooding and cultural environments {0} – look them up on plandata.dk before the sketch.</value></data>
+  <data name="Site_ObsPreservation" xml:space="preserve"><value>Local plan {0}, the field on preservation: "{1}" – read the plan before changing facades or roof, or demolishing.</value></data>
+  <data name="Site_ObsFlooding" xml:space="preserve"><value>The municipal plan marks the area as at risk of flooding or erosion – check whether the municipality or the local plan sets requirements for floor level or protection.</value></data>
+  <data name="Site_ObsCulture" xml:space="preserve"><value>Valuable cultural environment in the municipal plan – the municipality looks closely at facades, extensions and demolition.</value></data>
+  <data name="Site_ObsDrainage" xml:space="preserve"><value>Drainage: {0}, not the public sewer – an extension or a new house may need a new wastewater permit, and minimum distances to wells apply.</value></data>
+  <data name="Site_ObsOnBuildings" xml:space="preserve"><value>{0} (buildings {1}).</value></data>
+  <data name="Site_ObsNotes" xml:space="preserve"><value>BBR note on {0}: "{1}"</value></data>
+  <data name="Site_ObsPublicRoad" xml:space="preserve"><value>Parcel {0} is a road number (7000) – probably a public road; it isn't counted in the lot area. Check.</value></data>
+  <data name="Site_ObsProvisional" xml:space="preserve"><value>Parcel {0} is provisional in the cadastre – a subdivision or a transfer of land is under way; area and boundaries may change.</value></data>
+  <data name="Site_NoteCases" xml:space="preserve"><value>Building cases {0} – a building being altered may be counted twice (now and after the case).</value></data>
+  <data name="Site_NoteLotParcels" xml:space="preserve"><value>The lot's other parcels {0} – the lot area and the building right are only the address's own parcel.</value></data>
+  <data name="Site_NoteParcels" xml:space="preserve"><value>The parcel {0} – only buildings registered on the house number are included.</value></data>
+  <data name="Site_NoteEjerlav" xml:space="preserve"><value>The cadastral district's (ejerlav) name {0}.</value></data>
+  <data name="Site_BeachProtection" xml:space="preserve"><value>Beach protection (strandbeskyttelse)</value></data>
+  <data name="Site_DuneProtection" xml:space="preserve"><value>Dune protection (klitfredning)</value></data>
+  <data name="Site_ProtectedForest" xml:space="preserve"><value>Protected forest (fredskov)</value></data>
+  <data name="Site_ProtectionWhole" xml:space="preserve"><value>{0} on the whole lot – building usually needs a dispensation.</value></data>
+  <data name="Site_ProtectionPart" xml:space="preserve"><value>{0} on part of the lot ({1} of {2}) – check where the building is to stand.</value></data>
+  <data name="Site_RoadArea" xml:space="preserve"><value>{0} of the lot is road area – it counts in the lot area for the plot ratio (BR18 § 454).</value></data>
+  <data name="Site_RoadAreaWhole" xml:space="preserve"><value>The whole parcel is registered as road area in Matriklen.</value></data>
+  <data name="Site_RoadAreaWholeSeveral" xml:space="preserve"><value>The whole lot is registered as road area in Matriklen.</value></data>
+  <data name="Site_SeveralParcels" xml:space="preserve"><value>The lot is made up of {0} parcels – they only count together if they are one property, border each other and lie in the same zone (BR18 § 454).</value></data>
+  <data name="Site_Condominium" xml:space="preserve"><value>The property is divided into owner-occupied flats – the owners' association usually has to consent.</value></data>
+  <data name="Site_ForeignGround" xml:space="preserve"><value>Building on another's land (fremmed grund) – the building and the land have different owners; the landowner usually has to consent.</value></data>
+  <data name="Site_Agricultural" xml:space="preserve"><value>Agricultural registration ({0}) – special rules for building on agricultural properties.</value></data>
+  <data name="Site_Unchecked" xml:space="preserve"><value>Couldn't be checked when the facts were fetched: {0}.</value></data>
+  <data name="Site_CheckCondominium" xml:space="preserve"><value>owner-occupied flats</value></data>
+  <data name="Site_CheckForeignGround" xml:space="preserve"><value>building on another's ground</value></data>
+  <data name="Site_CheckAgricultural" xml:space="preserve"><value>agricultural registration</value></data>
+  <data name="Site_ConservationRef" xml:space="preserve"><value>BBR refers to a registration of conservation value (FBB). Check it in FBB before sketching.</value></data>
+  <data name="Site_FiberRoof" xml:space="preserve"><value>roof of fibre cement, which may contain asbestos.</value></data>
+  <data name="Site_FiberWall" xml:space="preserve"><value>walls of fibre cement, which may contain asbestos.</value></data>
+  <data name="Site_FiberBoth" xml:space="preserve"><value>roof and walls of fibre cement, which may contain asbestos.</value></data>
+  <data name="Site_Integrated" xml:space="preserve"><value>{0} built-in garage, carport or shed is part of the house's floor area in BBR.</value></data>
+  <data name="Site_NegativeFloors" xml:space="preserve"><value>BBR has a floor with a negative area (−{0}); it isn't counted. Check BBR with the municipality.</value></data>
+
+  <!-- Building right, indicative. Right/RightOver {0} today's plot ratio, {1} the plan's max. (both "30%"), {2} m²;
+       RightNone {0} one of the reasons below. RightFloor {0} the total, {1} BBR's floor area, {2} the used attic;
+       RightAtticBasement {0} the used attic, {1} the basement that counts; RightEmpty {0} the floor area the plan
+       allows, {1} its max.; RightMax {0} the max., {1} its plan, {2} the
+       floor area it allows; RightLotRoad {0} the lot area, {1} Matriklen's road area within it -->
+  <data name="Site_LabelRight" xml:space="preserve"><value>Building right</value></data>
+  <data name="Site_Right" xml:space="preserve"><value>built approx. {0} of max. {1} → approx. {2} floor area left</value></data>
+  <data name="Site_RightOver" xml:space="preserve"><value>built approx. {0}, above the plan's max. {1} by approx. {2} floor area</value></data>
+  <data name="Site_RightAttic" xml:space="preserve"><value> (of which {0} used attic)</value></data>
+  <data name="Site_RightBasement" xml:space="preserve"><value> (of which {0} basement with its ceiling more than 1.25 m above the terrain)</value></data>
+  <data name="Site_RightAtticBasement" xml:space="preserve"><value> (of which {0} used attic and {1} basement with its ceiling more than 1.25 m above the terrain)</value></data>
+  <data name="Site_RightEmpty" xml:space="preserve"><value>no buildings in BBR → approx. {0} floor area by the plan's max. {1}</value></data>
+  <data name="Site_RightNone" xml:space="preserve"><value>can't be reckoned: {0}</value></data>
+  <data name="Site_RightAreaAsWhole" xml:space="preserve"><value>the plan's max. ({0}) is for the area as a whole, not for the single lot</value></data>
+  <!-- {0}: Site_RightCounted* -->
+  <data name="Site_RightBasisProperty" xml:space="preserve"><value>The plan reckons the plot ratio for the property as a whole; {0}</value></data>
+  <data name="Site_RightBasisPlot" xml:space="preserve"><value>The plan reckons the plot ratio for the plot as a whole; {0}</value></data>
+  <data name="Site_RightBasisParcel" xml:space="preserve"><value>The plan reckons the plot ratio for each parcel; {0}</value></data>
+  <data name="Site_RightBasisNone" xml:space="preserve"><value>The plan doesn't say what the plot ratio is reckoned for; {0}</value></data>
+  <data name="Site_RightCountedOne" xml:space="preserve"><value>here it is reckoned for the address's parcel – BBR has no other parcels on the plot.</value></data>
+  <data name="Site_RightCountedOneRoadOut" xml:space="preserve"><value>here it is reckoned for the address's parcel; the road number (7000) isn't counted.</value></data>
+  <data name="Site_RightRoadNotCounted" xml:space="preserve"><value>The road number (7000) isn't counted.</value></data>
+  <data name="Site_RightCountedOwnSeveral" xml:space="preserve"><value>here it is reckoned for the address's own {0} parcels.</value></data>
+  <data name="Site_RightCountedSeveral" xml:space="preserve"><value>here it is reckoned for the {0} parcels BBR has as one plot (same property, a common boundary).</value></data>
+  <data name="Site_RightCountedOwnOnly" xml:space="preserve"><value>here it is reckoned for the address's own parcel only, as BBR's other parcels of the plot couldn't be fetched.</value></data>
+  <data name="Site_RightCountedOwn" xml:space="preserve"><value>here it is reckoned for the address's own parcel.</value></data>
+  <data name="Site_RightPlansDown" xml:space="preserve"><value>Plandata.dk couldn't be fetched</value></data>
+  <data name="Site_RightNoMax" xml:space="preserve"><value>no max. plot ratio in Plandata.dk</value></data>
+  <data name="Site_RightMaxZero" xml:space="preserve"><value>the plan's max. plot ratio is 0% ({0})</value></data>
+  <data name="Site_RightLotDown" xml:space="preserve"><value>the lot couldn't be fetched</value></data>
+  <data name="Site_RightNoLotArea" xml:space="preserve"><value>the lot area is missing in Matriklen</value></data>
+  <data name="Site_RightRoadOnly" xml:space="preserve"><value>the parcel is registered as road area in Matriklen</value></data>
+  <data name="Site_RightRoadOnlySeveral" xml:space="preserve"><value>the parcels are registered as road area in Matriklen</value></data>
+  <!-- {0}: Site_BeachProtection/DuneProtection/ProtectedForest, lower case first; {1}: the plan's max. ("10%"); {2}: the plan -->
+  <data name="Site_RightProtectedWhole" xml:space="preserve"><value>{0} on the whole lot (Matriklen) – building usually needs a dispensation; the plan's max. is {1} ({2}). Check with the municipality.</value></data>
+  <data name="Site_RightProtectedWholeNoMax" xml:space="preserve"><value>{0} on the whole lot (Matriklen) – building usually needs a dispensation. Check with the municipality.</value></data>
+  <!-- {0}: Site_RightZone*; {1}: the framework's max. ("25%"); {2}: the framework -->
+  <data name="Site_RightFrameLandzone" xml:space="preserve"><value>{0}, and there is no local plan; the municipal plan framework's max. {1} ({2}) is no building right here – building is as a rule decided by a rural zone permit or a notice to the municipality. Check with the municipality.</value></data>
+  <data name="Site_RightFrameLandzoneNoMax" xml:space="preserve"><value>{0}, and there is no local plan – building is as a rule decided by a rural zone permit or a notice to the municipality. Check with the municipality.</value></data>
+  <data name="Site_RightZoneProbablyLand" xml:space="preserve"><value>probably rural zone (no zone in Plandata.dk)</value></data>
+  <data name="Site_RightZoneLand" xml:space="preserve"><value>rural zone</value></data>
+  <data name="Site_RightFrameLandzoneFarm" xml:space="preserve"><value>Agricultural holding: building needed for the farm as a rule only needs a notice.</value></data>
+  <data name="Site_RightBuildingsDown" xml:space="preserve"><value>BBR's buildings couldn't be fetched</value></data>
+  <data name="Site_RightFloorsDown" xml:space="preserve"><value>BBR's floors (the used attic and the basement) couldn't be fetched</value></data>
+  <data name="Site_RightFloorAreaMissing" xml:space="preserve"><value>a building has no floor area in BBR</value></data>
+  <data name="Site_RightHeading" xml:space="preserve"><value>Building right, indicative (algorithmic lookup)</value></data>
+  <data name="Site_LabelRightFloor" xml:space="preserve"><value>Floor area</value></data>
+  <data name="Site_RightFloor" xml:space="preserve"><value>{0}: floor area in BBR {1} + used attic {2}</value></data>
+  <data name="Site_RightFloorBasement" xml:space="preserve"><value> + basement with its ceiling more than 1.25 m above the terrain {0}</value></data>
+  <data name="Site_RightSecondary" xml:space="preserve"><value> + built area of garages, carports and sheds without a floor area in BBR {0}</value></data>
+  <data name="Site_LabelRightBasementLow" xml:space="preserve"><value>Basement not counted</value></data>
+  <data name="Site_RightBasementLow" xml:space="preserve"><value>{0} with its ceiling less than 1.25 m above the terrain (BR18 § 455, stk. 3, nr. 1)</value></data>
+  <data name="Site_LabelRightLot" xml:space="preserve"><value>Lot area</value></data>
+  <data name="Site_RightLot" xml:space="preserve"><value>{0} (Matriklen)</value></data>
+  <data name="Site_RightLotRoad" xml:space="preserve"><value>{0} (Matriklen), of which road area {1} – it counts (BR18 § 454)</value></data>
+  <data name="Site_LabelRightNow" xml:space="preserve"><value>Plot ratio today</value></data>
+  <data name="Site_RightNow" xml:space="preserve"><value>{0} (floor area / lot area)</value></data>
+  <data name="Site_LabelRightMax" xml:space="preserve"><value>Plan's max.</value></data>
+  <data name="Site_RightMax" xml:space="preserve"><value>{0} ({1}) → floor area allowed approx. {2}</value></data>
+  <data name="Site_LabelRightLeft" xml:space="preserve"><value>Left</value></data>
+  <data name="Site_LabelRightOver" xml:space="preserve"><value>Above the plan's max.</value></data>
+  <data name="Site_RightApprox" xml:space="preserve"><value>approx. {0}</value></data>
+  <data name="Site_RightNote" xml:space="preserve"><value>Computed by algorithm from BBR, Matriklen and Plandata.dk – indicative. The lot area is Matriklen's, road area included as BR18 § 454 has it; without §§ 454–455's other deductions and additions (garages, carports and sheds up to the limit, a share in a common open space, area given up to a road before 1977 but allowed to count, area in another zone) and without the local plan's own provisions and building envelopes. The municipality decides.</value></data>
+
+  <!-- Existing roofs. RoofLine {0} the building, {1} roof area (m²), {2} ridge (m DVR90), {3} ridge over the terrain
+       (m). RoofUnnamed {0}: its place, largest first -->
+  <data name="Site_RoofLine" xml:space="preserve"><value>{0} (approx. {1:N0} m² roof): ridge approx. {2:N2} m DVR90 ({3:N2} m above the terrain)</value></data>
+  <data name="Site_RoofLineNoGround" xml:space="preserve"><value>{0} (approx. {1:N0} m² roof): ridge approx. {2:N2} m DVR90</value></data>
+  <data name="Site_RoofUnnamed" xml:space="preserve"><value>Building {0}</value></data>
+  <data name="Site_RoofsMissing" xml:space="preserve"><value>The project has no roof heights from Load from Address – run it again to get them.</value></data>
+  <data name="Site_TerrainMissing" xml:space="preserve"><value>The project has no terrain from Load from Address (e.g. terrain loaded from a file) – so nothing on the fall here.</value></data>
+  <data name="Site_RoofCaveat" xml:space="preserve"><value>Measured on the height model's surface in a 0.4 m grid, terrain = lowest point at the facade. Only an aid, e.g. for an extension, not a survey: a narrow ridge reads a little low, trees over the roof pull it up, and the house may have changed since the flight.</value></data>
+
+  <!-- Terrain. TerrainLot {0} lowest, {1} highest, {2} the fall (m); TerrainHouse also {3} TerrainFlat/Gentle/Sloping -->
+  <data name="Site_TerrainLot" xml:space="preserve"><value>{0:N2}–{1:N2} m DVR90, fall {2:N2} m.</value></data>
+  <data name="Site_TerrainHouse" xml:space="preserve"><value>{0:N2}–{1:N2} m, fall {2:N2} m: {3}.</value></data>
+  <data name="Site_TerrainFlat" xml:space="preserve"><value>flat lot</value></data>
+  <data name="Site_TerrainGentle" xml:space="preserve"><value>gently sloping</value></data>
+  <data name="Site_TerrainSloping" xml:space="preserve"><value>sloping: levels, steps or retaining walls may be needed</value></data>
+
+  <!-- Existing drawings. Archive, ArchiveWebLager {0} the municipality, {1} the system, {2} the link; ArchiveLink {0} the municipality -->
+  <data name="Site_Archive" xml:space="preserve"><value>{0}'s building case archive ({1}): {2} – search for the address.</value></data>
+  <data name="Site_ArchiveWebLager" xml:space="preserve"><value>{0}'s building case archive ({1}): {2} – pick the municipality and search for the address.</value></data>
+  <data name="Site_ArchiveLink" xml:space="preserve"><value>{0}'s building case archive</value></data>
+  <data name="Site_ArchiveUnknown" xml:space="preserve"><value>The municipality's building case archive: see the municipality's website (search for "byggesagsarkiv"); many use WebLager (https://weblager.dk/).</value></data>
+  <data name="Site_ArchiveNote" xml:space="preserve"><value>Drawings and permits from earlier building cases. May need MitID; the link may have changed.</value></data>
+
+  <!-- Building right: the plans' order, basement without a height, the caveat as a note -->
+  <data name="Site_RightCaveat" xml:space="preserve"><value>computed by algorithm, indicative, without BR18's deductions</value></data>
+  <data name="Site_RightNoLocalPlan" xml:space="preserve"><value>no local plan found in Plandata – the figure is the municipal plan framework's, which gives no building right; the municipality can ban building above it (planloven § 12, stk. 3)</value></data>
+  <data name="Site_RightBasementUnknown" xml:space="preserve"><value>+ {0} basement BBR gives no height for; counts only if its ceiling is more than 1.25 m above the terrain (then approx. {1})</value></data>
+  <data name="Site_LabelRightBasementUnknown" xml:space="preserve"><value>Basement, height unknown</value></data>
+  <data name="Site_RightBasementUnknownLine" xml:space="preserve"><value>{0} BBR gives no height for; counts only if its ceiling is more than 1.25 m above the terrain (BR18 § 455, stk. 3, nr. 1)</value></data>
+  <data name="Site_RightNowUnknown" xml:space="preserve"><value>{0} (floor area / lot area); {1} if the basement of unknown height counts</value></data>
+  <data name="Site_RightLeftUnknown" xml:space="preserve"><value>approx. {0}; approx. {1} if the basement of unknown height counts</value></data>
+  <data name="Site_RightLeftUnknownOver" xml:space="preserve"><value>approx. {0}; above the plan's max. by approx. {1} if the basement of unknown height counts</value></data>
+  <data name="Site_BasementUnknown" xml:space="preserve"><value>, basement {0} BBR gives no height for</value></data>
+  <data name="Site_BasementUnknownOf" xml:space="preserve"><value>, basement {0}, of which {1} BBR gives no height for</value></data>
+  <data name="Site_BasementUnknownMore" xml:space="preserve"><value> and {0} BBR gives no height for</value></data>
+  <data name="Site_SourceLocalPlan" xml:space="preserve"><value>local plan {0}</value></data>
+  <data name="Site_SourceUse" xml:space="preserve"><value>{0}, for {1}</value></data>
+  <data name="Site_PlanUseCode" xml:space="preserve"><value>use {0}</value></data>
+  <data name="Site_PlanUseAll" xml:space="preserve"><value>all uses</value></data>
+  <data name="Site_RightLocalPlanNoMax" xml:space="preserve"><value>{0} gives no plot ratio in Plandata.dk – see the local plan's pdf</value></data>
+  <data name="Site_RightByUse" xml:space="preserve"><value>{0} gives several plot ratios by use ({1}), and BBR's use doesn't tell which</value></data>
+  <data name="Site_RightComplex" xml:space="preserve"><value>{0} is registered as complex in Plandata.dk – see the local plan's pdf</value></data>
+  <data name="Site_RightPlansStale" xml:space="preserve"><value>the local plan's plot ratio wasn't fetched by this version – press Fetch Again</value></data>
 </root>

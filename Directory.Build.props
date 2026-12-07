@@ -3,7 +3,7 @@
   <!-- Jega's version, for every project here: the assemblies', About's, and what Jega writes into a model's stored JSON
        (Core.Build.Version, "writtenBy"), so a later Jega can tell which models an earlier one wrote. -->
   <PropertyGroup>
-    <Version>0.9.0-beta.1</Version>
+    <Version>1.0.0</Version>
   </PropertyGroup>
 
   <!-- Release builds name the source as /_/ instead of the builder's folder (user name, OneDrive), in the DLLs, the

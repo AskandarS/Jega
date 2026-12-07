@@ -25,9 +25,22 @@ additional permission to convey the resulting work.
 Data
 
 Jega fetches open data with the user's own key. See DATA.md for the sources,
-their terms and the credit they ask for. The test data in
-tests/Jega.Core.Tests/Data are Klimadatastyrelsen's and Geodatastyrelsen's
-(Matriklen), under CC BY 4.0 (see the README there).
+their terms, the network hosts Jega contacts and the credit the data ask for.
+All of them are under CC BY 4.0:
+
+- Klimadatastyrelsen: Danmarks Højdemodel, GeoDanmark and Danmarks
+  Adresseregister (DAR), via Datafordeleren and Adressevælger
+- Geodatastyrelsen: Matriklen, via Datafordeleren
+- Bygnings- og Boligregistret (BBR), via Datafordeleren
+- Plandata.dk, run by Plan- og Landdistriktsstyrelsen; the municipalities own
+  most of its layers
+
+The test data in tests/Jega.Core.Tests/Data are from the same sources, about
+a public building, under CC BY 4.0 (see the README there).
+
+Jega is not affiliated with or endorsed by Plandata.dk, Plan- og
+Landdistriktsstyrelsen, Klimadatastyrelsen, Geodatastyrelsen or
+Datafordeleren.
 
 
 Trademarks

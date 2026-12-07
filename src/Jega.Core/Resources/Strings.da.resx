@@ -22,42 +22,61 @@
   <!-- SiteFetcher: tjenesterne ved navn, {0} i fejlene nedenfor; MapData {0}: laget (grunde, bygninger …) -->
   <data name="Fetch_AddressSearch" xml:space="preserve"><value>Adressesøgning</value></data>
   <data name="Fetch_AddressLookup" xml:space="preserve"><value>Adresseopslag</value></data>
+  <data name="Fetch_Ejerlav" xml:space="preserve"><value>Matriklens ejerlav</value></data>
+  <data name="Fetch_CadastreLookup" xml:space="preserve"><value>Matriklen (jordstykke)</value></data>
+  <data name="Fetch_NoParcel" xml:space="preserve"><value>Matriklen har intet jordstykke {0} i {1}. Tjek nummeret og ejerlavet på matriklens kort.</value></data>
   <data name="Fetch_MapData" xml:space="preserve"><value>Kortdata ({0})</value></data>
   <data name="Fetch_Addresses" xml:space="preserve"><value>Adresser (vejnavne og husnumre)</value></data>
   <data name="Fetch_Terrain" xml:space="preserve"><value>Terræn (Danmarks Højdemodel)</value></data>
 
   <!-- SiteFetcher: hvorfor intet blev hentet. {0}: tjenesten (ovenfor); resten som teksten nævner dem -->
-  <data name="Fetch_NoKey" xml:space="preserve"><value>Ingen Datafordeler-API-nøgle: indtast din i Indstillinger (Dataadgang).</value></data>
+  <data name="Fetch_NoKey" xml:space="preserve"><value>Ingen Datafordeler-API-nøgle: indtast din i Indstillinger (Jega).</value></data>
   <data name="Fetch_NoLot" xml:space="preserve"><value>Ingen grund (jordstykke i Matriklen) under adressepunktet.</value></data>
+  <data name="Fetch_NoHouseNumber" xml:space="preserve"><value>{0}: intet aktuelt husnummer ved adressepunktet for "{1}".</value></data>
+  <data name="Fetch_HouseNumberUnclear" xml:space="preserve"><value>{0}: flere husnumre ved adressepunktet ({1}), og ingen af dem hedder "{2}".</value></data>
   <data name="Fetch_LotTooLarge" xml:space="preserve"><value>Grunden er for stor til et terrænnet på {0:0.0} m ({1:N0} punkter; højst {2:N0}).</value></data>
-  <data name="Fetch_ContextTooLarge" xml:space="preserve"><value>Grunden er for stor til nabobygningerne (over ca. 2 km på tværs).</value></data>
-  <data name="Fetch_NotMapData" xml:space="preserve"><value>{0}: tjenesten svarede ikke med kortdata.</value></data>
-  <data name="Fetch_FeaturesCut" xml:space="preserve"><value>{0}: tjenesten gav {1:N0} af {2:N0} objekter. Gør området omkring grunden mindre.</value></data>
-  <data name="Fetch_PartSize" xml:space="preserve"><value>{0}: en del kom tilbage med {1} × {2} celler, ikke {3} × {4}.</value></data>
-  <data name="Fetch_NotGeoTiff" xml:space="preserve"><value>Terræn: tjenesten svarede ikke med en GeoTIFF.</value></data>
-  <data name="Fetch_GeoTiffLayout" xml:space="preserve"><value>Terræn: uventet opbygning af GeoTIFF'en.</value></data>
-  <data name="Fetch_GeoTiffShort" xml:space="preserve"><value>Terræn: GeoTIFF'en er kortere, end dens størrelse siger.</value></data>
+  <data name="Fetch_ContextTooLarge" xml:space="preserve"><value>Grunden er for stor til nabobygningerne (over ca. 3,4 km på tværs).</value></data>
+  <!-- Fra NotMapData til Http: årsagen alene, "{0}: årsag", uden punktum; rådet sættes efter den (Fetch_Advice*), og
+       på arket står årsagen alene i parentes (Site_Down). TokenRefused og ProxyRefused har deres eget råd -->
+  <data name="Fetch_NotMapData" xml:space="preserve"><value>{0}: tjenesten svarede ikke med kortdata</value></data>
+  <data name="Fetch_FeaturesCut" xml:space="preserve"><value>{0}: tjenesten gav {1:N0} af {2:N0} objekter</value></data>
+  <data name="Fetch_PartSize" xml:space="preserve"><value>{0}: en del kom tilbage med {1} × {2} celler, ikke {3} × {4}</value></data>
+  <data name="Fetch_NotGeoTiff" xml:space="preserve"><value>Terræn: tjenesten svarede ikke med en GeoTIFF</value></data>
+  <data name="Fetch_GeoTiffLayout" xml:space="preserve"><value>Terræn: uventet opbygning af GeoTIFF'en</value></data>
+  <data name="Fetch_GeoTiffShort" xml:space="preserve"><value>Terræn: GeoTIFF'en er kortere, end dens størrelse siger</value></data>
   <data name="Fetch_Hole" xml:space="preserve"><value>Terræn: et hul i højdedata på grunden.</value></data>
   <!-- Status {1}: tjenestens egen status, eller NoStatus -->
-  <data name="Fetch_Status" xml:space="preserve"><value>{0}: tjenesten svarede {1}.</value></data>
+  <data name="Fetch_Status" xml:space="preserve"><value>{0}: tjenesten svarede {1}</value></data>
   <data name="Fetch_NoStatus" xml:space="preserve"><value>uden en status</value></data>
-  <!-- Unreadable, NoAnswer {1}: den underliggende fejls besked -->
-  <data name="Fetch_Unreadable" xml:space="preserve"><value>{0}: tjenesten gav et svar, som Jega ikke kan læse ({1}).</value></data>
-  <data name="Fetch_NoAnswer" xml:space="preserve"><value>{0}: intet svar ({1}). Kontrollér internetforbindelsen.</value></data>
+  <!-- Unreadable og NoAnswer: hvad der gik galt nedenunder, går til loggen (FetchException.Detail) -->
+  <data name="Fetch_Unreadable" xml:space="preserve"><value>{0}: tjenesten gav et svar, som Jega ikke kan læse</value></data>
+  <!-- JegaFault: en fejl i Jegas egen kode, mens en kilde læses, ikke tjenestens; {0}: kilden. Kun på arket -->
+  <data name="Fetch_JegaFault" xml:space="preserve"><value>{0}: en uventet fejl i Jega, ikke i tjenesten; detaljerne står i %APPDATA%\Jega\jega.log</value></data>
+  <data name="Fetch_NoAnswer" xml:space="preserve"><value>{0}: intet svar (ingen internetforbindelse, eller tjenesten er nede)</value></data>
+  <!-- Timeout {1}: de sekunder, hvert forsøg ventede -->
+  <data name="Fetch_Timeout" xml:space="preserve"><value>{0}: timeout, tjenesten var over {1} s om at svare, hver gang den blev spurgt</value></data>
   <!-- KeyRefused, TokenRefused (Adressevælgers, ikke nøglen), Http {1}: HTTP-statuskoden -->
-  <data name="Fetch_KeyRefused" xml:space="preserve"><value>{0}: nøglen blev afvist (HTTP {1}). Er den lige oprettet, kan der gå op til 15 minutter, før den virker. Ellers kontrollér den i Indstillinger (Dataadgang).</value></data>
-  <data name="Fetch_TokenRefused" xml:space="preserve"><value>{0}: Adressevælger afviste tokenet (HTTP {1}). Din Datafordeler-nøgle er ikke problemet. Har du et eget token, så indtast det i Indstillinger (Dataadgang, Avanceret).</value></data>
+  <data name="Fetch_KeyRefused" xml:space="preserve"><value>{0}: nøglen blev afvist, HTTP {1}; en ny nøgle kan være op til 15 minutter om at virke</value></data>
+  <data name="Fetch_TokenRefused" xml:space="preserve"><value>{0}: Adressevælger afviste tokenet (HTTP {1}). Din Datafordeler-nøgle er ikke problemet. Har du et eget token, så indtast det i Indstillinger (Jega, Avanceret).</value></data>
   <!-- SiteFetcher: adressefeltet er gået fra Adressevælger til Danmarks Adresseregister (AddressFallback); {0}:
        hvorfor, "400, ukendt token" (HTTP-koden og Fetch_FallbackWhy*) eller "intet svar". Vises én gang under feltet, i
        meddelelsen efter Hent fra adresse og i Test -->
   <data name="Fetch_AddressFallback" xml:space="preserve"><value>Adressevælger kunne ikke bruges ({0}); søger nu via Datafordeleren.</value></data>
-  <!-- Hvorfor, efter Adressevælgers svar: 400, 401/403, 404, intet svar -->
+  <!-- Hvorfor, efter Adressevælgers svar: 400, 401/403, 404, 5xx, intet svar -->
   <data name="Fetch_FallbackWhyUnknownToken" xml:space="preserve"><value>ukendt token</value></data>
   <data name="Fetch_FallbackWhyRefused" xml:space="preserve"><value>tokenet blev afvist</value></data>
   <data name="Fetch_FallbackWhyGone" xml:space="preserve"><value>tjenesten findes ikke</value></data>
+  <data name="Fetch_FallbackWhyServerError" xml:space="preserve"><value>serverfejl</value></data>
   <data name="Fetch_FallbackWhyNoAnswer" xml:space="preserve"><value>intet svar</value></data>
   <data name="Fetch_ProxyRefused" xml:space="preserve"><value>{0}: jeres netværk (proxy) afviste forbindelsen (HTTP 407). Det er ikke nøglen. Spørg jeres IT-afdeling om adgang til datafordeler.dk og adressevaelger.dk.</value></data>
-  <data name="Fetch_Http" xml:space="preserve"><value>{0}: HTTP {1}.</value></data>
+  <data name="Fetch_Http" xml:space="preserve"><value>{0}: tjenesten svarede med en fejl, HTTP {1}</value></data>
+  <!-- FetchAdvice: rådet efter årsagen, "{del}: {årsag}. {råd}". Again: intet svar, timeout, 5xx; Key: 401/403;
+       Changed: anden status, ulæseligt svar; Jega: Jegas egen fejl. Stored_NotKept: en del, modellen ikke har -->
+  <data name="Fetch_AdviceAgain" xml:space="preserve"><value>Prøv Hent fra adresse igen om lidt.</value></data>
+  <data name="Fetch_AdviceKey" xml:space="preserve"><value>Tjek nøglen under Indstillinger › Jega.</value></data>
+  <data name="Fetch_AdviceChanged" xml:space="preserve"><value>Meld det gerne; tjenesten kan være ændret.</value></data>
+  <data name="Fetch_AdviceJega" xml:space="preserve"><value>Detaljerne er i jega.log; meld det gerne.</value></data>
+  <data name="Stored_NotKept" xml:space="preserve"><value>ikke gemt i modellen – kør Hent fra adresse igen</value></data>
 
   <!-- SiteFetcher.Test, knappen Test i Indstillinger: hver tjeneste prøvet, og hvorfor en ikke blev -->
   <data name="Fetch_TestMapData" xml:space="preserve"><value>Datafordeler: kortdata</value></data>
@@ -76,13 +95,19 @@
   <data name="Grid_OffGrid" xml:space="preserve"><value>Punktet X = {0:0.000} m, Y = {1:0.000} m ligger ikke på nettet.</value></data>
   <data name="Grid_Duplicate" xml:space="preserve"><value>Punktet X = {0:0.000} m, Y = {1:0.000} m står i filen mere end én gang.</value></data>
   <data name="Grid_Holes" xml:space="preserve"><value>Nettet har huller: {0} punkter, men {1} × {2} = {3} forventet.</value></data>
+  <data name="Grid_TooLarge" xml:space="preserve"><value>Nettet er {0} × {1} punkter, flere end Jega læser ({2:N0}).</value></data>
+  <data name="Grid_Damaged" xml:space="preserve"><value>Terrænet i modellen er beskadiget eller fra en nyere Jega.</value></data>
+  <data name="Stored_Damaged" xml:space="preserve"><value>Det, modellen gemmer her, er beskadiget eller fra en nyere Jega.</value></data>
+  <data name="Stored_TooLarge" xml:space="preserve"><value>For stort til at gemme i modellen: {0:N0} MB, hvor Jega højst gemmer {1:N0} MB. Intet blev gemt; det, modellen havde, står stadig.</value></data>
 
   <!-- EdgeLevels (skellets koter) og LineLevels (Terrænlinje): uden for terrænnettet. Partly {0} af {1}: punkterne
-       udenfor, og alle punkterne -->
+       udenfor, og alle punkterne. High/Low (LineLabels): foran den højeste og laveste kote -->
   <data name="Edge_Outside" xml:space="preserve"><value>Skellet ligger helt uden for terrænnettet.</value></data>
   <data name="Edge_Partly" xml:space="preserve"><value>Skellet ligger delvis uden for terrænnettet ({0} af {1} punkter).</value></data>
-  <data name="Line_Outside" xml:space="preserve"><value>Linjen ligger helt uden for terrænnettet.</value></data>
-  <data name="Line_Partly" xml:space="preserve"><value>Linjen ligger delvis uden for terrænnettet ({0} af {1} punkter).</value></data>
+  <data name="Line_Outside" xml:space="preserve"><value>Ingen koter: linjen ligger helt uden for terrænet i modellen, {2:'op til '0.0' m';;'under 0,1 m'} fra det. Tegn den på grunden eller tæt ved den.</value></data>
+  <data name="Line_Partly" xml:space="preserve"><value>Ingen koter: {0} af {1} punkter på linjen ligger uden for terrænet i modellen, {2:'op til '0.0' m';;'under 0,1 m'} fra det. Flyt linjen ind på terrænet.</value></data>
+  <data name="Line_High" xml:space="preserve"><value>HØJ</value></data>
+  <data name="Line_Low" xml:space="preserve"><value>LAV</value></data>
 
   <!-- Nabobygninger: hvorfor de bygninger, der er gemt i modellen, ikke kan læses -->
   <data name="Context_NotJson" xml:space="preserve"><value>De gemte nabobygninger er ikke gyldig JSON.</value></data>
@@ -99,6 +124,7 @@
   <data name="Options_Thickness" xml:space="preserve"><value>Tykkelse: 10 til 5000 mm.</value></data>
   <data name="Options_InteriorStep" xml:space="preserve"><value>Punktafstand inde på grunden: 400 til 10000 mm (terrænnettet er 400 mm).</value></data>
   <data name="Options_EdgeStep" xml:space="preserve"><value>Punktafstand langs skel: 100 til 10000 mm.</value></data>
+  <data name="Options_MaxPoints" xml:space="preserve"><value>Højst punkter i Toposolid'en: 1000 til 100000.</value></data>
   <data name="Options_CrossSize" xml:space="preserve"><value>Størrelse på kotekryds: 0,5 til 10 mm på papir.</value></data>
   <data name="Options_LabelText" xml:space="preserve"><value>Tekststørrelse: 1 til 10 mm på papir.</value></data>
   <data name="Options_ZeroTerrainAt" xml:space="preserve"><value>Terrænpunkt på et niveau: det laveste eller højeste punkt, gennemsnittet, adressepunktet eller det højeste langs bygningen.</value></data>
@@ -153,8 +179,15 @@
   <data name="Drawing_RowGully" xml:space="preserve"><value>Nedløbsrist, kote (m DVR90)</value></data>
   <data name="Drawing_NoteManholes" xml:space="preserve"><value>Brønddæksler og riste: GeoDanmark, set fra luften; koten er dækslets. Ledninger fremgår ikke; ledningsoplysninger indhentes i LER før gravearbejde (LER-loven § 7).</value></data>
   <data name="Drawing_RowHouseNumber" xml:space="preserve"><value>Husnummer</value></data>
+  <data name="Drawing_CreditBbr" xml:space="preserve"><value>Bygningsnumre fra Bygnings- og Boligregistret (BBR).</value></data>
+  <data name="Drawing_KeyBuildingNumbers" xml:space="preserve"><value>BYGNINGSNUMRE (BBR)</value></data>
+  <data name="Drawing_KeyBuildingNumbersMissing" xml:space="preserve"><value>{0} bygning(er) for små til nummeret her; se BBR.</value></data>
+  <data name="Drawing_NoteBuildingNumbers" xml:space="preserve"><value>Bygningsnumre: BBR's, vist i miniaturen ved målestokken. En bygning uden nummer har ingen kobling til BBR i GeoDanmark.</value></data>
+  <data name="Drawing_NoteBuildingNumbersNoKey" xml:space="preserve"><value>{0} bygninger med BBR-nummer; se BBR.</value></data>
   <data name="Drawing_RowStreetName" xml:space="preserve"><value>Vejnavn</value></data>
   <data name="Drawing_NoteAddresses" xml:space="preserve"><value>Vejnavne og husnumre: Danmarks Adresseregister. Husnummeret står i den bygning, adressen hører til; uden en bygning ved adressepunktet.</value></data>
+  <data name="Drawing_NoteHouseNumbers" xml:space="preserve"><value>Husnumre: Danmarks Adresseregister. Husnummeret står i den bygning, adressen hører til; uden en bygning ved adressepunktet.</value></data>
+  <data name="Drawing_NoteStreetNames" xml:space="preserve"><value>Vejnavne: Danmarks Adresseregister.</value></data>
   <data name="Drawing_GroupVegetation" xml:space="preserve"><value>BEPLANTNING</value></data>
   <data name="Drawing_RowTrees" xml:space="preserve"><value>Træ; trægruppe og skov som omrids</value></data>
   <data name="Drawing_RowHedges" xml:space="preserve"><value>Hegn</value></data>
@@ -165,4 +198,327 @@
   <data name="Drawing_RowOriginProject" xml:space="preserve"><value>Tegningens 0,0 (adressepunktet, hele meter)</value></data>
   <data name="Drawing_RowAddressPoint" xml:space="preserve"><value>Adressepunktet</value></data>
   <data name="Drawing_Scale" xml:space="preserve"><value>MÅLESTOK 1:{0} (A3)</value></data>
+
+  <!-- Grunden (Site/SiteSheetBuilder, Site/SiteRules): faktaarket og dets OBS-linjer. {0}, {1} … som i Strings.resx -->
+  <data name="Site_Credit" xml:space="preserve"><value>Kilder: Adressevælger (Klimadatastyrelsen), Plandata.dk (Plan- og Landdistriktsstyrelsen og kommunerne) og Datafordeleren: Bygnings- og Boligregistret (BBR) og Matriklen (Geodatastyrelsen). Vejledende: tjek i kilderne; planens pdf gælder.</value></data>
+  <data name="Site_NoteProperty" xml:space="preserve"><value>BBR og matriklen, vejledende – tjek i kilderne.</value></data>
+
+  <!-- Vinduets og Kopiérs egne ord om arket (SiteSheetText). FetchedAt {0}: dato og klokkeslæt -->
+  <data name="Site_GroupPermit" xml:space="preserve"><value>OBS</value></data>
+  <data name="Site_GroupCheck" xml:space="preserve"><value>Info</value></data>
+  <data name="Site_GroupKnow" xml:space="preserve"><value>Info</value></data>
+  <data name="Site_ObsTitle" xml:space="preserve"><value>Bemærkninger ({0})</value></data>
+  <data name="Site_NoObs" xml:space="preserve"><value>Intet at bemærke i de registre, Jega slår op i – læs stadig lokalplanen.</value></data>
+  <data name="Site_LabelLinks" xml:space="preserve"><value>Links</value></data>
+  <data name="Site_Details" xml:space="preserve"><value>Detaljer</value></data>
+  <data name="Site_FetchedAt" xml:space="preserve"><value>Hentet {0}.</value></data>
+
+  <!-- Afsnittene. Hint*: i det foldede afsnits overskrift, efter titlen -->
+  <data name="Site_SectionOverview" xml:space="preserve"><value>Resumé</value></data>
+  <data name="Site_SectionPlans" xml:space="preserve"><value>Planer</value></data>
+  <data name="Site_SectionProperty" xml:space="preserve"><value>Grund og ejendom</value></data>
+  <data name="Site_SectionBuildings" xml:space="preserve"><value>Bygninger</value></data>
+  <data name="Site_SectionCases" xml:space="preserve"><value>Åbne byggesager</value></data>
+  <data name="Site_SectionRoofsTerrain" xml:space="preserve"><value>Tag og terræn</value></data>
+  <data name="Site_SectionArchive" xml:space="preserve"><value>Eksisterende tegninger</value></data>
+  <data name="Site_HintPlans" xml:space="preserve"><value>kommuneplanramme, lokalplan, forslag</value></data>
+  <data name="Site_HintProperty" xml:space="preserve"><value>matrikel, BFE, ejerforhold</value></data>
+  <data name="Site_HintRoofsTerrain" xml:space="preserve"><value>vejledende, Danmarks Højdemodel</value></data>
+  <data name="Site_HintArchive" xml:space="preserve"><value>byggesagsarkiv</value></data>
+
+  <!-- Hvor en OBS-linje kommer fra -->
+  <data name="Site_SrcPlandata" xml:space="preserve"><value>Plandata.dk</value></data>
+  <data name="Site_SrcBbr" xml:space="preserve"><value>BBR</value></data>
+  <data name="Site_SrcMat" xml:space="preserve"><value>Matriklen</value></data>
+  <data name="Site_SrcDar" xml:space="preserve"><value>DAR</value></data>
+  <data name="Site_SrcBbrMat" xml:space="preserve"><value>BBR og Matriklen</value></data>
+
+  <!-- Linjernes labels -->
+  <data name="Site_LabelPlans" xml:space="preserve"><value>Planer</value></data>
+  <data name="Site_LabelZone" xml:space="preserve"><value>Zone</value></data>
+  <data name="Site_LabelPlan" xml:space="preserve"><value>Lokalplan</value></data>
+  <data name="Site_LabelFrame" xml:space="preserve"><value>Kommuneplanramme</value></data>
+  <data name="Site_LabelMax" xml:space="preserve"><value>Maks. bebyggelse</value></data>
+  <data name="Site_MaxRatio" xml:space="preserve"><value>bebyggelsesprocent {0}</value></data>
+  <data name="Site_MaxHeight" xml:space="preserve"><value>højde {0}</value></data>
+  <data name="Site_LabelMaxRatio" xml:space="preserve"><value>Maks. bebyggelsesprocent</value></data>
+  <data name="Site_LabelMaxStoreys" xml:space="preserve"><value>Maks. etager</value></data>
+  <data name="Site_LabelMaxHeight" xml:space="preserve"><value>Maks. højde</value></data>
+  <data name="Site_LabelLot" xml:space="preserve"><value>Grund</value></data>
+  <data name="Site_LabelBuildings" xml:space="preserve"><value>Bygninger</value></data>
+  <data name="Site_LabelWater" xml:space="preserve"><value>Afløb og vand</value></data>
+  <data name="Site_LabelOwner" xml:space="preserve"><value>Ejerforhold</value></data>
+  <data name="Site_LabelCases" xml:space="preserve"><value>Byggesager</value></data>
+  <data name="Site_LabelObs" xml:space="preserve"><value>OBS</value></data>
+  <data name="Site_LabelMunicipality" xml:space="preserve"><value>Kommune</value></data>
+  <data name="Site_LabelBfe" xml:space="preserve"><value>BFE-nr.</value></data>
+  <data name="Site_LabelNoteExtent" xml:space="preserve"><value>Notat om omfang</value></data>
+  <data name="Site_LabelNoteUse" xml:space="preserve"><value>Notat om anvendelse</value></data>
+  <data name="Site_LabelExtras" xml:space="preserve"><value>Forslag og retningslinjer</value></data>
+  <data name="Site_LabelUse" xml:space="preserve"><value>Anvendelse</value></data>
+  <data name="Site_LabelDocument" xml:space="preserve"><value>Dokument</value></data>
+  <data name="Site_LabelCadastre" xml:space="preserve"><value>Matrikel</value></data>
+  <data name="Site_LabelFloors" xml:space="preserve"><value>Etager</value></data>
+  <data name="Site_LabelLotTerrain" xml:space="preserve"><value>Grunden</value></data>
+  <data name="Site_LabelHouseTerrain" xml:space="preserve"><value>Ved huset</value></data>
+
+  <!-- En kilde, der ikke kunne nås. Down {0}: hvorfor, tjenestens egen besked -->
+  <data name="Site_Down" xml:space="preserve"><value>kunne ikke hentes ({0})</value></data>
+  <data name="Site_DownNoWhy" xml:space="preserve"><value>kunne ikke hentes</value></data>
+  <data name="Site_PlansDownOverview" xml:space="preserve"><value>Plandata.dk {0} – slå op på plandata.dk.</value></data>
+  <data name="Site_PlansDown" xml:space="preserve"><value>Plandata.dk {0}. Slå adressen op på plandata.dk.</value></data>
+  <data name="Site_BbrDownOverview" xml:space="preserve"><value>{0} – slå op på bbr.dk.</value></data>
+  <data name="Site_BbrDown" xml:space="preserve"><value>{0}. Slå ejendommen op på bbr.dk.</value></data>
+  <data name="Site_FloorsDown" xml:space="preserve"><value>{0} – en udnyttet tagetage og en kælder er ikke med.</value></data>
+
+  <!-- Værdier, data ikke giver, og enhederne -->
+  <data name="Site_Unknown" xml:space="preserve"><value>ukendt</value></data>
+  <data name="Site_UnknownArea" xml:space="preserve"><value>intet areal i BBR</value></data>
+  <data name="Site_UnknownUse" xml:space="preserve"><value>ukendt anvendelse</value></data>
+  <data name="Site_NotInPlandata" xml:space="preserve"><value>ikke angivet i Plandata.dk</value></data>
+  <data name="Site_RatioFromSubarea" xml:space="preserve"><value>{0} (delområde {1})</value></data>
+  <data name="Site_NotRegistered" xml:space="preserve"><value>ikke registreret</value></data>
+  <data name="Site_FloorAreaNotRegistered" xml:space="preserve"><value>etageareal ikke registreret</value></data>
+  <data name="Site_NoLink" xml:space="preserve"><value>intet link</value></data>
+  <data name="Site_Code" xml:space="preserve"><value>kode {0}</value></data>
+  <data name="Site_UseCode" xml:space="preserve"><value>anvendelseskode {0}</value></data>
+  <data name="Site_Percent" xml:space="preserve"><value>{0} %</value></data>
+  <data name="Site_Metres" xml:space="preserve"><value>{0} m</value></data>
+  <data name="Site_Storey" xml:space="preserve"><value>{0} etage</value></data>
+  <data name="Site_Storeys" xml:space="preserve"><value>{0} etager</value></data>
+  <data name="Site_FrameLine" xml:space="preserve"><value>Kommuneplanramme {0}</value></data>
+  <data name="Site_ProposalLine" xml:space="preserve"><value>lokalplanforslag {0}</value></data>
+  <data name="Site_ProposalHeading" xml:space="preserve"><value>Lokalplanforslag {0}, offentliggjort {1:dd.MM.yyyy}</value></data>
+  <data name="Site_ProposalHeadingNoDate" xml:space="preserve"><value>Lokalplanforslag {0}</value></data>
+  <data name="Site_ProposalDocument" xml:space="preserve"><value>Forslagets bestemmelser står i dokumentet: {0}</value></data>
+  <data name="Site_LinkProposal" xml:space="preserve"><value>Lokalplanforslag {0}</value></data>
+  <data name="Site_LabelPreservation" xml:space="preserve"><value>Om bevaring</value></data>
+  <data name="Site_GuidelinesHeading" xml:space="preserve"><value>Kommuneplanens retningslinjer på adressen</value></data>
+  <data name="Site_GuidelineFlooding" xml:space="preserve"><value>Område med risiko for oversvømmelse eller erosion</value></data>
+  <data name="Site_GuidelineCulture" xml:space="preserve"><value>Værdifuldt kulturmiljø</value></data>
+
+  <!-- Plandata -->
+  <data name="Site_SourceSubarea" xml:space="preserve"><value>lokalplan {0}, delområde {1}</value></data>
+  <data name="Site_SourceFrame" xml:space="preserve"><value>kommuneplanramme {0}</value></data>
+  <data name="Site_NoLocalPlan" xml:space="preserve"><value>Ingen lokalplan i Plandata.dk på stedet</value></data>
+  <data name="Site_NoFrame" xml:space="preserve"><value>Ingen kommuneplanramme i Plandata.dk på stedet</value></data>
+  <data name="Site_LocalPlanSubareas" xml:space="preserve"><value>, delområde {0}</value></data>
+  <data name="Site_LocalPlanAdopted" xml:space="preserve"><value>, vedtaget {0:dd.MM.yyyy}</value></data>
+  <data name="Site_LocalPlanHeading" xml:space="preserve"><value>{0}, vedtaget {1:dd.MM.yyyy}</value></data>
+  <data name="Site_LocalPlanHeadingNoDate" xml:space="preserve"><value>{0}, vedtagelsesdato ukendt</value></data>
+  <data name="Site_LocalPlanName" xml:space="preserve"><value>Lokalplan {0}</value></data>
+  <data name="Site_Subarea" xml:space="preserve"><value>Delområde {0}: {1}; bebyggelsesprocent {2}</value></data>
+  <data name="Site_LocalPlanDocument" xml:space="preserve"><value>Lokalplanens egne bestemmelser står i dokumentet: {0}</value></data>
+  <data name="Site_LinkLocalPlan" xml:space="preserve"><value>Lokalplan {0}</value></data>
+  <data name="Site_LinkFrame" xml:space="preserve"><value>Kommuneplanramme {0}</value></data>
+  <data name="Site_MapLink" xml:space="preserve"><value>Kort</value></data>
+
+  <!-- Matriklen -->
+  <data name="Site_LotOverview" xml:space="preserve"><value>matr. {0}, {1}, {2}</value></data>
+  <data name="Site_LotOverviewNoEjerlav" xml:space="preserve"><value>matr. {0}, {1}</value></data>
+  <data name="Site_ParcelsMore" xml:space="preserve"><value>{0} m.fl. ({1} jordstykker)</value></data>
+  <data name="Site_NoLotOverview" xml:space="preserve"><value>ingen matrikel fundet for adressen</value></data>
+  <data name="Site_Cadastre" xml:space="preserve"><value>{0}, {1} · Grundareal: {2}</value></data>
+  <data name="Site_CadastreNoEjerlav" xml:space="preserve"><value>{0} · Grundareal: {1}</value></data>
+  <data name="Site_NoLot" xml:space="preserve"><value>Ingen matrikel fundet for adressen.</value></data>
+  <data name="Site_OfWhichRoad" xml:space="preserve"><value>, heraf vejareal {0}</value></data>
+  <data name="Site_Bfe" xml:space="preserve"><value>BFE-nr. {0}</value></data>
+  <data name="Site_BfeDetail" xml:space="preserve"><value>{0} (samlet fast ejendom)</value></data>
+  <data name="Site_OwnerNone" xml:space="preserve"><value>ikke registreret i BBR</value></data>
+  <data name="Site_LinkTinglysning" xml:space="preserve"><value>Tinglysning (servitutter)</value></data>
+  <data name="Site_LinkTinglysningBfe" xml:space="preserve"><value>Tinglysning (BFE {0})</value></data>
+
+  <!-- Bygningerne -->
+  <data name="Site_NoBuildingsOverview" xml:space="preserve"><value>ingen registreret i BBR</value></data>
+  <data name="Site_NoBuildings" xml:space="preserve"><value>Ingen bygninger registreret i BBR på grunden.</value></data>
+  <data name="Site_BuildingName" xml:space="preserve"><value>{0} (bygning {1})</value></data>
+  <data name="Site_BuildingHeading" xml:space="preserve"><value>Bygning {0}: {1}</value></data>
+  <data name="Site_UnderConstruction" xml:space="preserve"><value>{0} – under opførelse</value></data>
+  <data name="Site_Built" xml:space="preserve"><value>, opført {0}</value></data>
+  <data name="Site_BuiltUnknown" xml:space="preserve"><value>, opførelsesår ukendt</value></data>
+  <data name="Site_Extended" xml:space="preserve"><value> (om-/tilbygget {0})</value></data>
+  <data name="Site_Areas" xml:space="preserve"><value>Bebygget {0}, etageareal {1}</value></data>
+  <data name="Site_Attic" xml:space="preserve"><value> + udnyttet tagetage {0}</value></data>
+  <data name="Site_Basement" xml:space="preserve"><value>, kælder {0}</value></data>
+  <data name="Site_BasementLow" xml:space="preserve"><value>, kælder {0} med loft under 1,25 m over terræn</value></data>
+  <data name="Site_BasementPart" xml:space="preserve"><value>, kælder {0}, heraf {1} med loft under 1,25 m over terræn</value></data>
+  <data name="Site_BuildingsCount" xml:space="preserve"><value>{0} bygninger · største: {1}</value></data>
+  <data name="Site_NoOpenCases" xml:space="preserve"><value>Ingen åbne</value></data>
+  <data name="Site_DrainageNone" xml:space="preserve"><value>afløb ikke registreret i BBR</value></data>
+  <data name="Site_WaterNone" xml:space="preserve"><value>vand ikke registreret i BBR</value></data>
+  <data name="Site_WaterOthers" xml:space="preserve"><value> (andet på de øvrige bygninger – se Bygninger)</value></data>
+  <data name="Site_Drainage" xml:space="preserve"><value>afløb {0}</value></data>
+  <data name="Site_Water" xml:space="preserve"><value>vand {0}</value></data>
+  <data name="Site_Fibercement" xml:space="preserve"><value>fibercement (kan indeholde asbest)</value></data>
+  <data name="Site_NotesLine" xml:space="preserve"><value>BBR-notat: "{0}"</value></data>
+  <data name="Site_Wall" xml:space="preserve"><value>ydervæg {0}</value></data>
+  <data name="Site_Roof" xml:space="preserve"><value>tag {0}</value></data>
+  <data name="Site_Heating" xml:space="preserve"><value>varme {0}</value></data>
+  <data name="Site_HeatingFuel" xml:space="preserve"><value>varme {0} ({1})</value></data>
+  <data name="Site_IntegratedGarage" xml:space="preserve"><value>indbygget garage {0}</value></data>
+  <data name="Site_IntegratedCarport" xml:space="preserve"><value>indbygget carport {0}</value></data>
+  <data name="Site_IntegratedShed" xml:space="preserve"><value>indbygget udhus {0}</value></data>
+  <data name="Site_Covered" xml:space="preserve"><value>overdækket {0}</value></data>
+
+  <!-- De åbne byggesager -->
+  <data name="Site_CaseLine" xml:space="preserve"><value>{0} – {1} ({2})</value></data>
+  <data name="Site_CaseNoNumber" xml:space="preserve"><value>Byggesag</value></data>
+  <data name="Site_CaseBuilding" xml:space="preserve"><value>bygning {0}</value></data>
+  <data name="Site_CaseSomeBuilding" xml:space="preserve"><value>en bygning</value></data>
+  <data name="Site_CaseDemolished" xml:space="preserve"><value>{0} nedrives</value></data>
+  <data name="Site_CaseChanged" xml:space="preserve"><value>{0}: {1} i dag, sagen angiver {2}</value></data>
+  <data name="Site_CaseChangedNoArea" xml:space="preserve"><value>{0} ændres, intet areal i BBR</value></data>
+  <data name="Site_CasesMore" xml:space="preserve"><value>og {0} mere – se Åbne byggesager</value></data>
+  <data name="Site_AreaNegative" xml:space="preserve"><value>{0} (negativt i BBR)</value></data>
+  <data name="Site_CaseNew" xml:space="preserve"><value>ny bygning: {0}, {1}</value></data>
+  <data name="Site_CaseStarted" xml:space="preserve"><value>påbegyndt {0:dd.MM.yyyy}</value></data>
+  <data name="Site_CasePermit" xml:space="preserve"><value>tilladelse {0:dd.MM.yyyy}, ikke påbegyndt</value></data>
+  <data name="Site_CaseNoPermit" xml:space="preserve"><value>ingen tilladelse endnu</value></data>
+
+  <!-- OBS-linjerne -->
+  <data name="Site_ZoneNone" xml:space="preserve"><value>Ingen zone i Plandata.dk – sandsynligvis landzone</value></data>
+  <data name="Site_ObsLandzone" xml:space="preserve"><value>Landzone – byggeri kræver som regel landzonetilladelse.</value></data>
+  <data name="Site_ObsLandzoneProbable" xml:space="preserve"><value>Ingen zone i Plandata.dk's zonekort – sandsynligvis landzone, hvor byggeri som regel kræver landzonetilladelse. Tjek zonen hos kommunen.</value></data>
+  <data name="Site_ObsSummerhouse" xml:space="preserve"><value>Sommerhusområde – særlige regler for størrelse og bebyggelsesprocent.</value></data>
+  <data name="Site_ObsProposal" xml:space="preserve"><value>Lokalplanforslag {0} på stedet – mens forslaget gælder, må der ikke bygges noget, der foregriber det (planlovens § 17). Læs forslaget.</value></data>
+  <data name="Site_ObsProposalDated" xml:space="preserve"><value>Lokalplanforslag {0}, offentliggjort {1:dd.MM.yyyy}, på stedet – mens forslaget gælder, må der ikke bygges noget, der foregriber det (planlovens § 17). Læs forslaget.</value></data>
+  <data name="Site_ObsProposalOld" xml:space="preserve"><value>Lokalplanforslag {0}, offentliggjort {1:dd.MM.yyyy}, ligger stadig i Plandata.dk – forbuddet i planlovens § 17 gælder højst et år; tjek, om planen er vedtaget eller opgivet.</value></data>
+  <data name="Site_ObsExtrasDown" xml:space="preserve"><value>Lokalplanforslag, oversvømmelse og kulturmiljø {0} – slå dem op på plandata.dk før skitsen.</value></data>
+  <data name="Site_ObsPreservation" xml:space="preserve"><value>Lokalplan {0}, feltet om bevaring: "{1}" – læs planen før ændringer af facade eller tag og før nedrivning.</value></data>
+  <data name="Site_ObsFlooding" xml:space="preserve"><value>Kommuneplanen udpeger området som truet af oversvømmelse eller erosion – tjek, om kommunen eller lokalplanen stiller krav til sokkelkote eller sikring.</value></data>
+  <data name="Site_ObsCulture" xml:space="preserve"><value>Værdifuldt kulturmiljø i kommuneplanen – kommunen ser særligt på facader, tilbygninger og nedrivning.</value></data>
+  <data name="Site_ObsDrainage" xml:space="preserve"><value>Afløb: {0}, ikke offentlig kloak – en tilbygning eller et nyt hus kan kræve ny tilladelse til spildevand, og der er afstandskrav til boringer.</value></data>
+  <data name="Site_ObsOnBuildings" xml:space="preserve"><value>{0} (bygningerne {1}).</value></data>
+  <data name="Site_ObsNotes" xml:space="preserve"><value>BBR-notat på {0}: "{1}"</value></data>
+  <data name="Site_ObsPublicRoad" xml:space="preserve"><value>Matr. {0} er et vejnummer (7000) – sandsynligvis offentlig vej; det er ikke regnet med i grundarealet. Tjek.</value></data>
+  <data name="Site_ObsProvisional" xml:space="preserve"><value>Jordstykke {0} er foreløbigt i Matriklen – en udstykning eller arealoverførsel er i gang; areal og skel kan ændre sig.</value></data>
+  <data name="Site_NoteCases" xml:space="preserve"><value>Byggesager {0} – en bygning under ombygning kan være talt med to gange (nu og efter sagen).</value></data>
+  <data name="Site_NoteLotParcels" xml:space="preserve"><value>Grundens øvrige jordstykker {0} – grundareal og byggeret gælder kun adressens eget jordstykke.</value></data>
+  <data name="Site_NoteParcels" xml:space="preserve"><value>Jordstykket {0} – kun bygninger registreret på husnummeret er med.</value></data>
+  <data name="Site_NoteEjerlav" xml:space="preserve"><value>Ejerlavets navn {0}.</value></data>
+  <data name="Site_BeachProtection" xml:space="preserve"><value>Strandbeskyttelse</value></data>
+  <data name="Site_DuneProtection" xml:space="preserve"><value>Klitfredning</value></data>
+  <data name="Site_ProtectedForest" xml:space="preserve"><value>Fredskov</value></data>
+  <data name="Site_ProtectionWhole" xml:space="preserve"><value>{0} på hele grunden – byggeri kræver som regel dispensation.</value></data>
+  <data name="Site_ProtectionPart" xml:space="preserve"><value>{0} på en del af grunden ({1} af {2}) – tjek, hvor byggeriet skal ligge.</value></data>
+  <data name="Site_RoadArea" xml:space="preserve"><value>{0} af grunden er vejareal – det indgår i grundarealet ved bebyggelsesprocenten (BR18 § 454).</value></data>
+  <data name="Site_RoadAreaWhole" xml:space="preserve"><value>Hele jordstykket er registreret som vejareal i Matriklen.</value></data>
+  <data name="Site_RoadAreaWholeSeveral" xml:space="preserve"><value>Hele grunden er registreret som vejareal i Matriklen.</value></data>
+  <data name="Site_SeveralParcels" xml:space="preserve"><value>Grunden består af {0} jordstykker, som er lagt sammen – de tæller kun samlet, hvis de er én samlet fast ejendom, grænser op til hinanden og ligger i samme zone (BR18 § 454).</value></data>
+  <data name="Site_Condominium" xml:space="preserve"><value>Ejendommen er opdelt i ejerlejligheder – ejerforeningen skal som regel give samtykke.</value></data>
+  <data name="Site_ForeignGround" xml:space="preserve"><value>Bygning på fremmed grund – bygningen og grunden har forskellige ejere; grundejeren skal som regel give samtykke.</value></data>
+  <data name="Site_Agricultural" xml:space="preserve"><value>Landbrugsnotering ({0}) – særlige regler for byggeri på landbrugsejendomme.</value></data>
+  <data name="Site_Unchecked" xml:space="preserve"><value>Kunne ikke tjekkes ved hentningen: {0}.</value></data>
+  <data name="Site_CheckCondominium" xml:space="preserve"><value>ejerlejlighed</value></data>
+  <data name="Site_CheckForeignGround" xml:space="preserve"><value>fremmed grund</value></data>
+  <data name="Site_CheckAgricultural" xml:space="preserve"><value>landbrugsnotering</value></data>
+  <data name="Site_ConservationRef" xml:space="preserve"><value>BBR henviser til en registrering af bevaringsværdi (FBB). Tjek den i FBB før skitsen.</value></data>
+  <data name="Site_FiberRoof" xml:space="preserve"><value>tag af fibercement, som kan indeholde asbest.</value></data>
+  <data name="Site_FiberWall" xml:space="preserve"><value>ydervæg af fibercement, som kan indeholde asbest.</value></data>
+  <data name="Site_FiberBoth" xml:space="preserve"><value>tag og ydervæg af fibercement, som kan indeholde asbest.</value></data>
+  <data name="Site_Integrated" xml:space="preserve"><value>{0} indbygget garage, carport eller udhus indgår i husets etageareal i BBR.</value></data>
+  <data name="Site_NegativeFloors" xml:space="preserve"><value>BBR har en etage med negativt areal (−{0}); den er ikke talt med. Tjek BBR med kommunen.</value></data>
+
+  <!-- Byggeret, vejledende -->
+  <data name="Site_LabelRight" xml:space="preserve"><value>Byggeret</value></data>
+  <data name="Site_Right" xml:space="preserve"><value>bebygget ca. {0} af maks. {1} → ca. {2} etageareal tilbage</value></data>
+  <data name="Site_RightOver" xml:space="preserve"><value>bebygget ca. {0}, over planens maks. {1} med ca. {2} etageareal</value></data>
+  <data name="Site_RightAttic" xml:space="preserve"><value> (heraf {0} udnyttet tagetage)</value></data>
+  <data name="Site_RightBasement" xml:space="preserve"><value> (heraf {0} kælder med loft over 1,25 m over terræn)</value></data>
+  <data name="Site_RightAtticBasement" xml:space="preserve"><value> (heraf {0} udnyttet tagetage og {1} kælder med loft over 1,25 m over terræn)</value></data>
+  <data name="Site_RightEmpty" xml:space="preserve"><value>ingen bygninger i BBR → ca. {0} etageareal efter planens maks. {1}</value></data>
+  <data name="Site_RightNone" xml:space="preserve"><value>kan ikke regnes: {0}</value></data>
+  <data name="Site_RightAreaAsWhole" xml:space="preserve"><value>planens maks. ({0}) gælder området som helhed, ikke den enkelte grund</value></data>
+  <!-- {0}: Site_RightCounted* -->
+  <data name="Site_RightBasisProperty" xml:space="preserve"><value>Planen regner bebyggelsesprocenten for den enkelte ejendom; {0}</value></data>
+  <data name="Site_RightBasisPlot" xml:space="preserve"><value>Planen regner bebyggelsesprocenten for den enkelte grund; {0}</value></data>
+  <data name="Site_RightBasisParcel" xml:space="preserve"><value>Planen regner bebyggelsesprocenten for det enkelte jordstykke; {0}</value></data>
+  <data name="Site_RightBasisNone" xml:space="preserve"><value>Planen siger ikke, hvad bebyggelsesprocenten regnes for; {0}</value></data>
+  <data name="Site_RightCountedOne" xml:space="preserve"><value>her er den regnet for adressens jordstykke – BBR har ikke flere jordstykker på grunden.</value></data>
+  <data name="Site_RightCountedOneRoadOut" xml:space="preserve"><value>her er den regnet for adressens jordstykke; vejnummeret (7000) er ikke regnet med.</value></data>
+  <data name="Site_RightRoadNotCounted" xml:space="preserve"><value>Vejnummeret (7000) er ikke regnet med.</value></data>
+  <data name="Site_RightCountedOwnSeveral" xml:space="preserve"><value>her er den regnet for adressens egne {0} jordstykker.</value></data>
+  <data name="Site_RightCountedSeveral" xml:space="preserve"><value>her er den regnet for de {0} jordstykker, BBR har som én grund (samme ejendom, fælles skel).</value></data>
+  <data name="Site_RightCountedOwnOnly" xml:space="preserve"><value>her er den kun regnet for adressens eget jordstykke, da BBR's øvrige jordstykker på grunden ikke kunne hentes.</value></data>
+  <data name="Site_RightCountedOwn" xml:space="preserve"><value>her er den regnet for adressens eget jordstykke.</value></data>
+  <data name="Site_RightPlansDown" xml:space="preserve"><value>Plandata.dk kunne ikke hentes</value></data>
+  <data name="Site_RightNoMax" xml:space="preserve"><value>ingen maks. bebyggelsesprocent i Plandata.dk</value></data>
+  <data name="Site_RightMaxZero" xml:space="preserve"><value>planens maks. bebyggelsesprocent er 0 % ({0})</value></data>
+  <data name="Site_RightLotDown" xml:space="preserve"><value>grunden kunne ikke hentes</value></data>
+  <data name="Site_RightNoLotArea" xml:space="preserve"><value>grundarealet mangler i Matriklen</value></data>
+  <data name="Site_RightRoadOnly" xml:space="preserve"><value>jordstykket er registreret som vejareal i Matriklen</value></data>
+  <data name="Site_RightRoadOnlySeveral" xml:space="preserve"><value>jordstykkerne er registreret som vejareal i Matriklen</value></data>
+  <!-- {0}: Site_BeachProtection/DuneProtection/ProtectedForest, lille begyndelsesbogstav; {1}: planens maks. ("10 %"); {2}: planen -->
+  <data name="Site_RightProtectedWhole" xml:space="preserve"><value>{0} på hele grunden (Matriklen) – byggeri kræver som regel dispensation; planens maks. er {1} ({2}). Tjek med kommunen.</value></data>
+  <data name="Site_RightProtectedWholeNoMax" xml:space="preserve"><value>{0} på hele grunden (Matriklen) – byggeri kræver som regel dispensation. Tjek med kommunen.</value></data>
+  <!-- {0}: Site_RightZone*; {1}: rammens maks. ("25 %"); {2}: rammen -->
+  <data name="Site_RightFrameLandzone" xml:space="preserve"><value>{0}, og der er ingen lokalplan; kommuneplanrammens maks. {1} ({2}) er ikke en byggeret her – byggeri afgøres som regel ved landzonetilladelse eller anmeldelse til kommunen. Tjek med kommunen.</value></data>
+  <data name="Site_RightFrameLandzoneNoMax" xml:space="preserve"><value>{0}, og der er ingen lokalplan – byggeri afgøres som regel ved landzonetilladelse eller anmeldelse til kommunen. Tjek med kommunen.</value></data>
+  <data name="Site_RightZoneProbablyLand" xml:space="preserve"><value>sandsynligvis landzone (ingen zone i Plandata.dk)</value></data>
+  <data name="Site_RightZoneLand" xml:space="preserve"><value>landzone</value></data>
+  <data name="Site_RightFrameLandzoneFarm" xml:space="preserve"><value>Landbrugsnotering: byggeri, der er nødvendigt for driften, kræver som regel kun anmeldelse.</value></data>
+  <data name="Site_RightBuildingsDown" xml:space="preserve"><value>BBR's bygninger kunne ikke hentes</value></data>
+  <data name="Site_RightFloorsDown" xml:space="preserve"><value>BBR's etager (udnyttet tagetage og kælder) kunne ikke hentes</value></data>
+  <data name="Site_RightFloorAreaMissing" xml:space="preserve"><value>en bygning har intet etageareal i BBR</value></data>
+  <data name="Site_RightHeading" xml:space="preserve"><value>Byggeret, vejledende (algoritmisk opslag)</value></data>
+  <data name="Site_LabelRightFloor" xml:space="preserve"><value>Etageareal</value></data>
+  <data name="Site_RightFloor" xml:space="preserve"><value>{0}: etageareal i BBR {1} + udnyttet tagetage {2}</value></data>
+  <data name="Site_RightFloorBasement" xml:space="preserve"><value> + kælder med loft over 1,25 m over terræn {0}</value></data>
+  <data name="Site_RightSecondary" xml:space="preserve"><value> + bebygget areal af garager, carporte og udhuse uden etageareal i BBR {0}</value></data>
+  <data name="Site_LabelRightBasementLow" xml:space="preserve"><value>Kælder, tæller ikke</value></data>
+  <data name="Site_RightBasementLow" xml:space="preserve"><value>{0} med loft under 1,25 m over terræn (BR18 § 455, stk. 3, nr. 1)</value></data>
+  <data name="Site_LabelRightLot" xml:space="preserve"><value>Grundareal</value></data>
+  <data name="Site_RightLot" xml:space="preserve"><value>{0} (Matriklen)</value></data>
+  <data name="Site_RightLotRoad" xml:space="preserve"><value>{0} (Matriklen), heraf vejareal {1} – det tæller med (BR18 § 454)</value></data>
+  <data name="Site_LabelRightNow" xml:space="preserve"><value>Bebyggelsesprocent i dag</value></data>
+  <data name="Site_RightNow" xml:space="preserve"><value>{0} (etageareal / grundareal)</value></data>
+  <data name="Site_LabelRightMax" xml:space="preserve"><value>Planens maks.</value></data>
+  <data name="Site_RightMax" xml:space="preserve"><value>{0} ({1}) → tilladt etageareal ca. {2}</value></data>
+  <data name="Site_LabelRightLeft" xml:space="preserve"><value>Tilbage</value></data>
+  <data name="Site_LabelRightOver" xml:space="preserve"><value>Over planens maks.</value></data>
+  <data name="Site_RightApprox" xml:space="preserve"><value>ca. {0}</value></data>
+  <data name="Site_RightNote" xml:space="preserve"><value>Algoritmisk beregnet ud fra BBR, Matriklen og Plandata.dk – vejledende. Grundarealet er Matriklens, vejareal medregnet som efter BR18 § 454; uden §§ 454–455's øvrige fradrag og tillæg (garager, carporte og udhuse op til grænsen, andel i fælles friareal, areal afgivet til vej før 1977 men tilladt medregnet, areal i en anden zone) og uden lokalplanens egne bestemmelser og byggefelter. Kommunen afgør.</value></data>
+
+  <!-- Eksisterende tag -->
+  <data name="Site_RoofLine" xml:space="preserve"><value>{0} (ca. {1:N0} m² tagflade): OK tag ca. {2:N2} m DVR90 ({3:N2} m over terræn)</value></data>
+  <data name="Site_RoofLineNoGround" xml:space="preserve"><value>{0} (ca. {1:N0} m² tagflade): OK tag ca. {2:N2} m DVR90</value></data>
+  <data name="Site_RoofUnnamed" xml:space="preserve"><value>Bygning {0}</value></data>
+  <data name="Site_RoofsMissing" xml:space="preserve"><value>Projektet har ingen taghøjder fra Hent fra adresse – kør den igen for at få dem med.</value></data>
+  <data name="Site_TerrainMissing" xml:space="preserve"><value>Projektet har intet terræn fra Hent fra adresse (fx et terræn fra en egen fil) – derfor intet om faldet her.</value></data>
+  <data name="Site_RoofCaveat" xml:space="preserve"><value>Målt på højdemodellens overflade i 0,4 m-net, terræn = laveste punkt ved facaden. Kun en hjælp, fx til en tilbygning, ikke opmåling: en smal kip måles lidt lavt, træer over taget trækker op, og huset kan være ændret siden flyvningen.</value></data>
+
+  <!-- Terræn -->
+  <data name="Site_TerrainLot" xml:space="preserve"><value>{0:N2}–{1:N2} m DVR90, fald {2:N2} m.</value></data>
+  <data name="Site_TerrainHouse" xml:space="preserve"><value>{0:N2}–{1:N2} m, fald {2:N2} m: {3}.</value></data>
+  <data name="Site_TerrainFlat" xml:space="preserve"><value>flad grund</value></data>
+  <data name="Site_TerrainGentle" xml:space="preserve"><value>let skrånende</value></data>
+  <data name="Site_TerrainSloping" xml:space="preserve"><value>skrånende: niveauer, trapper eller støttemure kan blive nødvendige</value></data>
+
+  <!-- Eksisterende tegninger -->
+  <data name="Site_Archive" xml:space="preserve"><value>{0}s byggesagsarkiv ({1}): {2} – søg på adressen.</value></data>
+  <data name="Site_ArchiveWebLager" xml:space="preserve"><value>{0}s byggesagsarkiv ({1}): {2} – vælg kommunen og søg på adressen.</value></data>
+  <data name="Site_ArchiveLink" xml:space="preserve"><value>{0}s byggesagsarkiv</value></data>
+  <data name="Site_ArchiveUnknown" xml:space="preserve"><value>Kommunens byggesagsarkiv: se kommunens hjemmeside (søg "byggesagsarkiv"); mange bruger WebLager (https://weblager.dk/).</value></data>
+  <data name="Site_ArchiveNote" xml:space="preserve"><value>Tegninger og tilladelser fra tidligere byggesager. Kan kræve MitID; linket kan være ændret.</value></data>
+
+  <!-- Byggeret: planrækkefølgen, kælder uden højde, forbeholdet som note -->
+  <data name="Site_RightCaveat" xml:space="preserve"><value>algoritmisk beregnet, vejledende, uden BR18-fradrag</value></data>
+  <data name="Site_RightNoLocalPlan" xml:space="preserve"><value>ingen lokalplan fundet i Plandata – tallet er kommuneplanrammens, som ikke giver en byggeret; kommunen kan nedlægge forbud mod byggeri over den (planloven § 12, stk. 3)</value></data>
+  <data name="Site_RightBasementUnknown" xml:space="preserve"><value>+ {0} kælder, som BBR ikke angiver højden af; tæller kun, hvis loftet er over 1,25 m over terræn (så ca. {1})</value></data>
+  <data name="Site_LabelRightBasementUnknown" xml:space="preserve"><value>Kælder, højde ukendt</value></data>
+  <data name="Site_RightBasementUnknownLine" xml:space="preserve"><value>{0}, som BBR ikke angiver højden af; tæller kun, hvis loftet er over 1,25 m over terræn (BR18 § 455, stk. 3, nr. 1)</value></data>
+  <data name="Site_RightNowUnknown" xml:space="preserve"><value>{0} (etageareal / grundareal); {1}, hvis kælderen af ukendt højde tæller</value></data>
+  <data name="Site_RightLeftUnknown" xml:space="preserve"><value>ca. {0}; ca. {1}, hvis kælderen af ukendt højde tæller</value></data>
+  <data name="Site_RightLeftUnknownOver" xml:space="preserve"><value>ca. {0}; over planens maks. med ca. {1}, hvis kælderen af ukendt højde tæller</value></data>
+  <data name="Site_BasementUnknown" xml:space="preserve"><value>, kælder {0}, som BBR ikke angiver højden af</value></data>
+  <data name="Site_BasementUnknownOf" xml:space="preserve"><value>, kælder {0}, heraf {1}, som BBR ikke angiver højden af</value></data>
+  <data name="Site_BasementUnknownMore" xml:space="preserve"><value> og {0}, som BBR ikke angiver højden af</value></data>
+  <data name="Site_SourceLocalPlan" xml:space="preserve"><value>lokalplan {0}</value></data>
+  <data name="Site_SourceUse" xml:space="preserve"><value>{0}, for {1}</value></data>
+  <data name="Site_PlanUseCode" xml:space="preserve"><value>anvendelse {0}</value></data>
+  <data name="Site_PlanUseAll" xml:space="preserve"><value>alle anvendelser</value></data>
+  <data name="Site_RightLocalPlanNoMax" xml:space="preserve"><value>{0} har ingen bebyggelsesprocent i Plandata.dk – se lokalplanens pdf</value></data>
+  <data name="Site_RightByUse" xml:space="preserve"><value>{0} har flere bebyggelsesprocenter efter anvendelse ({1}), og BBR's anvendelse afgør ikke hvilken</value></data>
+  <data name="Site_RightComplex" xml:space="preserve"><value>{0} er registreret som kompleks i Plandata.dk – se lokalplanens pdf</value></data>
+  <data name="Site_RightPlansStale" xml:space="preserve"><value>lokalplanens bebyggelsesprocent blev ikke hentet med denne udgave – tryk Hent igen</value></data>
 </root>

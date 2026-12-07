@@ -4,11 +4,8 @@ using static Jega.Revit.Ui;
 
 namespace Jega.Revit;
 
-/// <summary>
-/// Which Jega is running: its version (Core.Build.Version), when it was built, and in a Debug build from which copy of
-/// the project (written into the assembly by the .csproj; a release never carries the build machine's folders). Shown
-/// in About's footer, so an old build in Revit, or a tester's version, is seen at once.
-/// </summary>
+// In About's footer, so an old build in Revit, or a tester's version, is seen at once. The copy of the project only
+// in a Debug build (the .csproj writes it): a release never carries the build machine's folders.
 internal static class BuildInfo
 {
     public static string Text => Meta("SourceDir") is { } dir

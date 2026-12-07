@@ -4,11 +4,8 @@ using System.Windows.Media.Imaging;
 
 namespace Jega.Revit;
 
-/// <summary>
-/// The ribbon icons, drawn in code on a 32 × 32 grid, so there are no image files and they stay sharp at both
-/// sizes Revit uses (32 px on the ribbon, 16 px small). Mid-tone colours that read on Revit's light and dark
-/// themes: terrain green and arrow blue, as on the site plan.
-/// </summary>
+// Drawn in code on a 32 × 32 grid, so there are no image files and they stay sharp at both sizes Revit uses (32 px
+// on the ribbon, 16 px small). Mid-tone colours that read on Revit's light and dark themes, as on the site plan.
 internal static class Icons
 {
     private static readonly Brush Terrain = Frozen(Color.FromRgb(0x2f, 0x8f, 0x6e));
@@ -16,7 +13,7 @@ internal static class Icons
     private static readonly Brush Lot = Frozen(Color.FromRgb(0xd6, 0x45, 0x35));
     private static readonly Brush Line = Frozen(Color.FromRgb(0xd9, 0x7a, 0x1f));
 
-    /// <summary>Three sliders, knobs at different places: the project's settings.</summary>
+    // Three sliders, knobs at different places: the project's settings.
     public static BitmapSource Settings(int px) => Render(px, dc =>
     {
         var pen = new Pen(Terrain, 2.5) { StartLineCap = PenLineCap.Round, EndLineCap = PenLineCap.Round };
@@ -27,7 +24,7 @@ internal static class Icons
         }
     });
 
-    /// <summary>A house square in a turning arc: the whole model turned to work square to a building.</summary>
+    // A house square in a turning arc: the whole model turned to work square to a building.
     public static BitmapSource WorkDirection(int px) => Render(px, dc =>
     {
         dc.DrawGeometry(null, new Pen(Arrow, 2.5) { StartLineCap = PenLineCap.Round }, Geometry.Parse("M16,4 A12,12 0 1 1 5.6,10"));
@@ -35,7 +32,7 @@ internal static class Icons
         dc.DrawGeometry(Brushes.White, new Pen(Terrain, 2) { LineJoin = PenLineJoin.Round }, Geometry.Parse("M11,12 L21,9 L24,19 L14,22 Z"));
     });
 
-    /// <summary>Two arrows, one turned from the other: the view between Project North and True North.</summary>
+    // Two arrows, one turned from the other: the view between Project North and True North.
     public static BitmapSource ViewNorth(int px) => Render(px, dc =>
     {
         dc.DrawGeometry(null, new Pen(Terrain, 2) { LineJoin = PenLineJoin.Round }, Geometry.Parse("M3,3 H29 V29 H3 Z"));
@@ -43,7 +40,7 @@ internal static class Icons
         dc.DrawGeometry(Lot, null, Geometry.Parse("M23.5,8.5 L20.6,22.7 L18.6,19.5 L14.9,21.1 Z"));
     });
 
-    /// <summary>Three sheets stacked, the top one the site plan's red: the site plan's layers.</summary>
+    // Three sheets stacked, the top one the site plan's red: the site plan's layers.
     public static BitmapSource Layers(int px) => Render(px, dc =>
     {
         foreach (var (y, brush) in new[] { (22.0, Terrain), (16.0, Arrow), (10.0, Lot) })
@@ -53,7 +50,7 @@ internal static class Icons
         }
     });
 
-    /// <summary>A map pin (the address point, in the site plan's red) over a terrain profile: load from an address.</summary>
+    // A map pin (the address point, in the site plan's red) over a terrain profile: load from an address.
     public static BitmapSource Address(int px) => Render(px, dc =>
     {
         dc.DrawGeometry(Terrain, null, Geometry.Parse("M2,30 L2,24 8,21 14,23 21,18 30,22 30,30 Z"));
@@ -61,14 +58,14 @@ internal static class Icons
         dc.DrawEllipse(Brushes.White, null, new Point(16, 10.5), 3.2, 3.2);
     });
 
-    /// <summary>A terrain profile with an arrow down into it: load the terrain.</summary>
+    // A terrain profile with an arrow down into it: load the terrain.
     public static BitmapSource UpdateTerrain(int px) => Render(px, dc =>
     {
         dc.DrawGeometry(Terrain, null, Geometry.Parse("M2,30 L2,22 8,18 14,21 21,14 30,19 30,30 Z"));
         dc.DrawGeometry(Arrow, null, Geometry.Parse("M9.5,2 H12.5 V9 H16 L11,15 L6,9 H9.5 Z"));
     });
 
-    /// <summary>A circular arrow around a small terrain: redraw from what is stored.</summary>
+    // A circular arrow around a small terrain: redraw from what is stored.
     public static BitmapSource Refresh(int px) => Render(px, dc =>
     {
         // Clockwise from the top round to the upper left (300° of a circle about 16,15), head pointing on.
@@ -78,7 +75,7 @@ internal static class Icons
         dc.DrawGeometry(Terrain, null, Geometry.Parse("M10,21 L13,17.5 16,19.5 19,15.5 22,21 Z"));
     });
 
-    /// <summary>The lot outline in the site plan's red, with a level marker at a corner: levels on the lot.</summary>
+    // The lot outline in the site plan's red, with a level marker at a corner: levels on the lot.
     public static BitmapSource LotEdge(int px) => Render(px, dc =>
     {
         dc.DrawGeometry(null, new Pen(Lot, 2.5) { LineJoin = PenLineJoin.Round }, Geometry.Parse("M3,10 L19,4 L29,12 L26,28 L5,25 Z"));
@@ -86,14 +83,14 @@ internal static class Icons
         dc.DrawRectangle(Arrow, null, new Rect(10, 18.5, 12, 2.5));
     });
 
-    /// <summary>A terrain profile inside the lot outline in the site plan's red: the Toposolid on the lot.</summary>
+    // A terrain profile inside the lot outline in the site plan's red: the Toposolid on the lot.
     public static BitmapSource LotTerrain(int px) => Render(px, dc =>
     {
         dc.DrawGeometry(Terrain, null, Geometry.Parse("M5,26 L5,20 10,16 15,19 21,12 27,17 27,26 Z"));
         dc.DrawGeometry(null, new Pen(Lot, 2.5) { LineJoin = PenLineJoin.Round }, Geometry.Parse("M3,8 L19,3 L29,10 L28,29 L4,28 Z"));
     });
 
-    /// <summary>An orange line over a terrain profile with a fall arrow: levels along a drawn line.</summary>
+    // An orange line over a terrain profile with a fall arrow: levels along a drawn line.
     public static BitmapSource TerrainLine(int px) => Render(px, dc =>
     {
         dc.DrawGeometry(Terrain, null, Geometry.Parse("M2,30 L2,25 9,22 16,24 23,19 30,21 30,30 Z"));
@@ -101,7 +98,7 @@ internal static class Icons
         dc.DrawGeometry(Arrow, null, Geometry.Parse("M8,14 H18 V12 L23,15.5 L18,19 V17 H8 Z"));
     });
 
-    /// <summary>Three plain blocks of different heights on a terrain line: the buildings around the lot.</summary>
+    // Three plain blocks of different heights on a terrain line: the buildings around the lot.
     public static BitmapSource Context(int px) => Render(px, dc =>
     {
         dc.DrawGeometry(Terrain, null, Geometry.Parse("M2,30 L2,26 10,24.5 18,25.5 30,24 30,30 Z"));
@@ -111,7 +108,7 @@ internal static class Icons
         dc.DrawGeometry(Brushes.White, edge, Geometry.Parse("M22,25 V17 H29 V24.2 Z"));
     });
 
-    /// <summary>A sheet with a folded corner and an arrow out of it: write the files.</summary>
+    // A sheet with a folded corner and an arrow out of it: write the files.
     public static BitmapSource Export(int px) => Render(px, dc =>
     {
         dc.DrawGeometry(Brushes.White, new Pen(Terrain, 2) { LineJoin = PenLineJoin.Round }, Geometry.Parse("M5,3 H17 L23,9 V29 H5 Z M17,3 V9 H23"));
@@ -119,7 +116,18 @@ internal static class Icons
         dc.DrawGeometry(Arrow, null, Geometry.Parse("M14,11.5 H22 V8 L29,13.5 L22,19 V15.5 H14 Z"));
     });
 
-    /// <summary>An "i" in a ring: about Jega.</summary>
+    // A sheet with lines of text and the address pin in the site plan's red: the site's facts.
+    public static BitmapSource SiteFacts(int px) => Render(px, dc =>
+    {
+        dc.DrawGeometry(Brushes.White, new Pen(Terrain, 2) { LineJoin = PenLineJoin.Round }, Geometry.Parse("M5,3 H18 L24,9 V29 H5 Z M18,3 V9 H24"));
+        dc.DrawRectangle(Arrow, null, new Rect(9, 12, 10, 2.2));
+        dc.DrawRectangle(Arrow, null, new Rect(9, 16.5, 9, 2.2));
+        dc.DrawRectangle(Arrow, null, new Rect(9, 21, 6, 2.2));
+        dc.DrawGeometry(Lot, null, Geometry.Parse("M24,30.5 C21.5,26.8 19.5,25 19.5,22.3 A4.5,4.5 0 1 1 28.5,22.3 C28.5,25 26.5,26.8 24,30.5 Z"));
+        dc.DrawEllipse(Brushes.White, null, new Point(24, 22.3), 1.7, 1.7);
+    });
+
+    // An "i" in a ring: about Jega.
     public static BitmapSource About(int px) => Render(px, dc =>
     {
         dc.DrawEllipse(null, new Pen(Terrain, 2.5), new Point(16, 16), 12.5, 12.5);

@@ -19,15 +19,15 @@
 Address</value></data>
   <data name="Ribbon_LoadFromAddressTip" xml:space="preserve"><value>Type an address: the site plan (lot, neighbours, buildings, road edges) and the terrain are fetched from Datafordeleren with your own key, imported and loaded, and kept in the model. The project gets real coordinates (ETRS89/UTM32). One Undo. The arrow below: Load Terrain CSV File.</value></data>
   <data name="Ribbon_LoadTerrain" xml:space="preserve"><value>Load Terrain CSV File</value></data>
-  <data name="Ribbon_LoadTerrainTip" xml:space="preserve"><value>Load a terrain CSV in Jega's own format, as Export writes it. It is checked, kept in the model and framed on the plan.</value></data>
+  <data name="Ribbon_LoadTerrainTip" xml:space="preserve"><value>Load a terrain CSV in Jega's own format, as Export writes it. It is checked and kept in the model.</value></data>
   <data name="Ribbon_Refresh" xml:space="preserve"><value>Refresh</value></data>
-  <data name="Ribbon_RefreshTip" xml:space="preserve"><value>Puts the site plan back on its coordinates and updates the terrain frame, the terrain line labels, the neighbouring buildings (if shown) and the Toposolid (if made). Runs by itself after Work Direction. One Undo.</value></data>
+  <data name="Ribbon_RefreshTip" xml:space="preserve"><value>Lays the site on its anchor point or coordinates (Settings &gt; Georeference), puts the site plan back on it and updates the terrain line labels, the neighbouring buildings (if shown) and the Toposolid (if made). Runs by itself after Work Direction. One Undo.</value></data>
   <data name="Ribbon_GenerateTerrain" xml:space="preserve"><value>Generate
 Terrain</value></data>
   <data name="Ribbon_GenerateTerrainTip" xml:space="preserve"><value>Generate the Toposolid on the lot: bounded by the lot boundary, shaped by the terrain along it and inside. Replaces the one made before.</value></data>
   <data name="Ribbon_Context" xml:space="preserve"><value>Context
 Buildings</value></data>
-  <data name="Ribbon_ContextTip" xml:space="preserve"><value>Show or hide the neighbouring buildings as masses (Generic Models), their heights from Danmarks Højdemodel. Load from Address brings them; if they are missing, they are fetched with your key. Shift+click fetches again. The buildings on the lot too: Settings > Site plan &amp; terrain > Neighbouring buildings.</value></data>
+  <data name="Ribbon_ContextTip" xml:space="preserve"><value>Show or hide the neighbouring buildings as masses (Generic Models), their heights and roofs from Danmarks Højdemodel. Load from Address brings them; if they are missing, they are fetched with your key. Shift+click fetches again. The buildings on the lot too: Settings > Site plan &amp; terrain > Neighbouring buildings.</value></data>
   <data name="Ribbon_LotBoundary" xml:space="preserve"><value>Draw Lot
 Boundary</value></data>
   <data name="Ribbon_LotBoundaryTip" xml:space="preserve"><value>Draw the lot boundary (a filled region of the type "Jega Lot Boundary") exactly on the lot and show the elevations along it. Its corners match the site plan's spot elevations.</value></data>
@@ -36,13 +36,15 @@ Line</value></data>
   <data name="Ribbon_TerrainLineTip" xml:space="preserve"><value>Read the terrain along any line you draw: its elevations, and with "Jega Line" the falls, slopes and HIGH / LOW, updated live as you edit the line.</value></data>
   <data name="Ribbon_TerrainLineLong" xml:space="preserve"><value>In a plan view, draw detail lines along a path, a terrace, a ramp or a drain. Terrain Line starts in "Jega Line (elevations only)": every corner and end gets its terrain elevation and a cross. Switch a line to "Jega Line" in Properties for each piece's fall and slope and the highest and lowest points. Move, stretch or delete a line and the elevations follow at once. Use it to check falls before you design, or to set out elevations for a terrace or a path. Settings > Elevations > Offset adds a height to every elevation (e.g. a paving's thickness).</value></data>
   <data name="Ribbon_Settings" xml:space="preserve"><value>Settings</value></data>
-  <data name="Ribbon_SettingsTip" xml:space="preserve"><value>Jega's settings. Georeference: real coordinates (ETRS89/UTM32) or manual. Elevations: what Revit's 0 is, the terrain lines. Site plan &amp; terrain: the site plan, the Toposolid and its Terrain level, the neighbouring buildings. Layers: which layers the site plan is drawn with. Data access: your Datafordeler key.</value></data>
+  <data name="Ribbon_SettingsTip" xml:space="preserve"><value>Jega's settings. Georeference: real coordinates (ETRS89/UTM32) or manual. Elevations: what Revit's 0 is, the terrain lines. Site plan &amp; terrain: the site plan, the Toposolid and its Terrain level, the neighbouring buildings. Layers: which layers the site plan is drawn with. Jega: your Datafordeler key, and what Jega keeps in the model.</value></data>
   <data name="Ribbon_WorkDirection" xml:space="preserve"><value>Work Direction</value></data>
   <data name="Ribbon_WorkDirectionTip" xml:space="preserve"><value>Revit's Rotate Project North: sets Project North as you like. Buildings, site plan and terrain turn together; the coordinates and true north stay. Jega Refreshes after, so the site plan lies straight again.</value></data>
   <data name="Ribbon_ViewNorth" xml:space="preserve"><value>True / Project North</value></data>
   <data name="Ribbon_ViewNorthTip" xml:space="preserve"><value>Switches the active plan view's Orientation between True North and Project North, as in Properties. Only in plan views; a view template that sets the orientation keeps it.</value></data>
   <data name="Ribbon_Layers" xml:space="preserve"><value>Layers</value></data>
   <data name="Ribbon_LayersTip" xml:space="preserve"><value>Which of the site plan's layers are drawn: Settings, on its Layers tab. At OK the site plan is drawn again with them (nothing is fetched).</value></data>
+  <data name="Ribbon_SiteFacts" xml:space="preserve"><value>Plandata</value></data>
+  <data name="Ribbon_SiteFactsTip" xml:space="preserve"><value>What the public registers say about the lot you loaded: zone, local plan and municipal plan framework (Plandata.dk), the lot (Matriklen), the buildings and open building cases (BBR), with the roofs and the terrain Jega keeps. In a window beside Revit; Copy takes it all as text. Indicative: check in the sources. Jega is not affiliated with Plandata.dk or the agencies.</value></data>
   <data name="Ribbon_Export" xml:space="preserve"><value>Export</value></data>
   <data name="Ribbon_ExportTip" xml:space="preserve"><value>Write the site plan DXF and the terrain CSV from the model to a folder you choose, as they are now: e.g. for a surveyor or the municipality.</value></data>
   <data name="Ribbon_About" xml:space="preserve"><value>About</value></data>
@@ -56,10 +58,12 @@ Line</value></data>
   <data name="Receipt_FloorLineHouse" xml:space="preserve"><value>Is your floor at Revit's 0? Settings > Elevations > Relative (the ground along the house: {0}).</value></data>
   <data name="Receipt_RefreshToposolidStep" xml:space="preserve"><value>Press Refresh: the Toposolid and the Terrain level still show the old terrain.</value></data>
   <data name="Receipt_Revit" xml:space="preserve"><value>Revit: {0}</value></data>
+  <!-- {0} the command (its button's name on one line) -->
+  <data name="Revit_Stopped" xml:space="preserve"><value>Nothing was changed: Revit stopped {0} and showed its reason in the warning just before this one.</value></data>
   <data name="ReadOnly_Warning" xml:space="preserve"><value>The model is a read-only file. Jega can change it on screen, but the changes can't be saved. Open a copy you can save.</value></data>
   <data name="Receipt_Terrain" xml:space="preserve"><value>Terrain: {0} points, {1} × {2}, {3} m apart; {4} to {5} m DVR90.</value></data>
   <data name="Receipt_AtAddress" xml:space="preserve"><value>At the address point: {0} m DVR90.</value></data>
-  <data name="Receipt_Frame" xml:space="preserve"><value>Terrain frame: {0} to {1} m east, {2} to {3} m north of the origin, drawn in {4} view(s).</value></data>
+  <data name="Receipt_Extent" xml:space="preserve"><value>The terrain reaches {0} to {1} m east, {2} to {3} m north of the origin; a terrain line outside it gets no levels.</value></data>
   <data name="Receipt_Placed" xml:space="preserve"><value>The origin is placed {0}, {1} m from the Internal Origin; true north is {2}° from project north.</value></data>
 
   <!-- Receipts: Load from Address (AddressCommand) -->
@@ -86,7 +90,10 @@ Line</value></data>
   <data name="Address_NoManholes" xml:space="preserve"><value>No manhole covers and gullies on the site plan: GeoDanmark's points couldn't be fetched. Load from Address again to get them.</value></data>
   <data name="Address_NoAddresses" xml:space="preserve"><value>No street names and house numbers on the site plan: Danmarks Adresseregister couldn't be fetched. Load from Address again to get them.</value></data>
   <data name="Address_NoVegetation" xml:space="preserve"><value>No trees and hedges on the site plan: GeoDanmark's trees, tree groups or hedges couldn't be fetched. Load from Address again to get them.</value></data>
+  <data name="Address_NoBuildingNumbers" xml:space="preserve"><value>No building numbers on the site plan: BBR's buildings couldn't be fetched. Load from Address again to get them.</value></data>
   <!-- {0}: the layers' names as Settings > Layers gives them, comma separated -->
+  <!-- {0} what is missing (Address_No…), {1} why, as the service answered -->
+  <data name="Address_MissingWhy" xml:space="preserve"><value>{0} Reason: {1}</value></data>
   <data name="Address_LayersSkipped" xml:space="preserve"><value>Left out of the site plan because drawing the layer failed: {0}. Please report it.</value></data>
   <data name="Address_NoBuildings" xml:space="preserve"><value>No buildings on the site plan, and no roof heights or neighbouring buildings: GeoDanmark's buildings couldn't be fetched. Load from Address again to get them.</value></data>
   <data name="Address_NoLots" xml:space="preserve"><value>Only your own lot on the site plan, without its number: Matriklen's neighbouring boundaries couldn't be fetched. Load from Address again to get them.</value></data>
@@ -121,7 +128,7 @@ New address: {1} ({2} from the current address).</value></data>
   <data name="Address_NewTooFar" xml:space="preserve"><value>The new address is over 10 km from Revit's Internal Origin. Jega places addresses only within 10 km of the Internal Origin, so the project's origin can't be kept.</value></data>
   <!-- The first site in a project that has shared coordinates already (Settings too, turning Manual georeference off) -->
   <data name="Address_HasCoordinates" xml:space="preserve"><value>This project has shared coordinates already</value></data>
-  <!-- {0}: how far (m) the project's coordinates place the address's origin from the Project Base Point (Placement.Moves) -->
+  <!-- {0}: how far (m) the project's coordinates place the address's origin from the Project Base Point (SharedCoordinates.Moves) -->
   <data name="Address_HasCoordinatesFit" xml:space="preserve"><value>The project's coordinates are ETRS89/UTM32. They place the address {0:N2} m from the Project Base Point.</value></data>
   <data name="Address_HasCoordinatesOther" xml:space="preserve"><value>The project's coordinates don't fit the address. The reason is either another system (e.g. System 34 or a surveyor's) or coordinates for another place.</value></data>
   <data name="Address_FitCoordinates" xml:space="preserve"><value>Keep the project's coordinates</value></data>
@@ -140,7 +147,6 @@ New address: {1} ({2} from the current address).</value></data>
   <data name="Move_Only" xml:space="preserve"><value>moves {0:N2} m</value></data>
   <data name="Move_Turn" xml:space="preserve"><value>turns {0:N1}°</value></data>
   <data name="Address_SetCoordinatesLinks" xml:space="preserve"><value>Links placed by shared coordinates move {0:N2} m with them.</value></data>
-  <data name="Address_RevitStopped" xml:space="preserve"><value>Nothing was loaded: Revit stopped Load from Address and showed its reason in the warning just before this one.</value></data>
   <!-- Load from Address: the address window (AddressWindow) -->
   <data name="Address_WindowTitle" xml:space="preserve"><value>Jega – Load from Address</value></data>
   <data name="Address_Field" xml:space="preserve"><value>Address, e.g. Skolegade 1, 7100 Vejle</value></data>
@@ -148,15 +154,22 @@ New address: {1} ({2} from the current address).</value></data>
   <data name="Address_Cancel" xml:space="preserve"><value>Cancel</value></data>
   <data name="Address_Pick" xml:space="preserve"><value>Type an address, then pick one of the suggestions.</value></data>
   <data name="Address_NoneFound" xml:space="preserve"><value>No addresses found. Try street and number, e.g. "Skolegade 1".</value></data>
-  <data name="Address_SearchFailed" xml:space="preserve"><value>The search went wrong ({0}: {1}).</value></data>
   <!-- While loading: the steps, then why nothing was loaded -->
   <data name="Address_StepAddress" xml:space="preserve"><value>Address …</value></data>
   <data name="Address_StepLot" xml:space="preserve"><value>Lot …</value></data>
+  <data name="Address_StepFacts" xml:space="preserve"><value>Site facts (Plandata.dk, BBR and Matriklen) … The lot and the terrain are fetched: Cancel skips only the facts.</value></data>
+  <!-- The site facts couldn't be fetched at all this time (the log says why): the Plandata window has none, or the ones from the last load of the same address -->
+  <data name="Address_FactsMissing" xml:space="preserve"><value>The site facts (Plandata.dk, BBR and Matriklen) couldn't be fetched this time: the Plandata window has none. Run Load from Address again.</value></data>
+  <data name="Address_FactsKept" xml:space="preserve"><value>The site facts (Plandata.dk, BBR and Matriklen) are those from the last load, as they couldn't be fetched this time. Load from Address again gives fresh ones.</value></data>
   <data name="Address_Cancelled" xml:space="preserve"><value>Cancelled: nothing was loaded.</value></data>
+  <!-- Georeference: the check box above Load; GeoreferenceKept: its tip once the site stands, when the choice is changed
+       in Settings. OptionsUnreadable: asked before the window when the saved settings can't be read -->
+  <data name="Address_Georeference" xml:space="preserve"><value>Georeference the project to the address (real coordinates, ETRS89/UTM32)</value></data>
+  <data name="Address_GeoreferenceKept" xml:space="preserve"><value>The site is loaded: change this under Settings > Georeference.</value></data>
+  <data name="Address_OptionsUnreadable" xml:space="preserve"><value>The project's Jega settings can't be read (saved by a newer Jega, perhaps). Overwrite them with the defaults and your choice now, or cancel?</value></data>
   <data name="Address_NothingLoaded" xml:space="preserve"><value>Nothing was loaded. {0}</value></data>
-  <data name="Address_Unexpected" xml:space="preserve"><value>Nothing was loaded: something unexpected went wrong ({0}: {1}).</value></data>
   <!-- Load from Address: a lot larger than one call to the height model (GridChoice) -->
-  <data name="Address_LotTooLarge" xml:space="preserve"><value>The lot is {0:0} × {1:0} m: too large for a terrain grid (at most {2:N0} points, about 2 km across).</value></data>
+  <data name="Address_LotTooLarge" xml:space="preserve"><value>The lot is {0:0} × {1:0} m: too large for a terrain grid (at most {2:N0} points, about 3.5 km across).</value></data>
   <data name="Address_LargeLot" xml:space="preserve"><value>A large lot: {0:0} × {1:0} m</value></data>
   <data name="Address_LargeLotContent" xml:space="preserve"><value>The terrain is fetched in parts and put together. A finer grid is more exact; a coarser one is quicker and lighter in the model (the terrain is kept in it). Generate Terrain makes the Toposolid from either.</value></data>
   <data name="Address_Grid" xml:space="preserve"><value>{0:0.0} m grid</value></data>
@@ -168,19 +181,17 @@ New address: {1} ({2} from the current address).</value></data>
   <data name="Address_DxfNotImported" xml:space="preserve"><value>Revit didn't import the DXF</value></data>
 
   <!-- Receipts: Load Terrain CSV File (UpdateTerrainCommand) -->
-  <data name="LoadTerrain_OpenPlan" xml:space="preserve"><value>Open a floor plan or site plan first: the terrain frame is drawn in the active plan view.</value></data>
   <data name="LoadTerrain_Loaded" xml:space="preserve"><value>Loaded {0}.</value></data>
   <data name="LoadTerrain_Unusable" xml:space="preserve"><value>Nothing was loaded: the terrain file can't be used.</value></data>
-  <data name="LoadTerrain_RevitStopped" xml:space="preserve"><value>Nothing was loaded: Revit stopped Load Terrain CSV File and showed its reason in the warning just before this one.</value></data>
   <!-- The file dialog: its title, and the filter (Windows' format: name|pattern) -->
   <data name="LoadTerrain_PickFile" xml:space="preserve"><value>Jega: terrain CSV</value></data>
   <data name="LoadTerrain_Filter" xml:space="preserve"><value>Terrain CSV (*.csv)|*.csv</value></data>
 
   <!-- Receipts: Refresh (RefreshCommand) -->
-  <data name="Refresh_Done" xml:space="preserve"><value>Refreshed: the terrain follows the site plan again.</value></data>
+  <data name="Refresh_Done" xml:space="preserve"><value>Refreshed: the terrain and the site plan follow {0}.</value></data>
   <data name="Refresh_DoneShared" xml:space="preserve"><value>Refreshed: the site plan and the terrain are placed by their real coordinates.</value></data>
-  <data name="Refresh_NoImport" xml:space="preserve"><value>Refreshed. There is no site plan in the model, so the terrain stays where it was on the plan.</value></data>
-  <data name="Refresh_Exploded" xml:space="preserve"><value>Refreshed. The site plan has been exploded into loose lines, so Jega no longer follows it; the terrain stays where it was.</value></data>
+  <data name="Refresh_NoImport" xml:space="preserve"><value>Refreshed. There is no site plan in the model; the terrain still follows {0}.</value></data>
+  <data name="Refresh_Exploded" xml:space="preserve"><value>Refreshed. The site plan has been exploded into loose lines, which Jega doesn't move; the terrain and the rest still follow {0}.</value></data>
   <data name="Refresh_ReloadSameAddress" xml:space="preserve"><value>Load from Address with the same address brings the site plan back at the same place.</value></data>
   <data name="Refresh_Redrawn" xml:space="preserve"><value>The site plan had been deleted; drawn again from what was kept.</value></data>
   <data name="Refresh_Straightened" xml:space="preserve"><value>The site plan was drawn again for the view's north: its frame and texts straight, the lines turned with the model.</value></data>
@@ -193,15 +204,16 @@ New address: {1} ({2} from the current address).</value></data>
   <data name="Refresh_RedrawNo" xml:space="preserve"><value>Leave it</value></data>
   <data name="Refresh_RedrawNoNote" xml:space="preserve"><value>Only refresh the terrain.</value></data>
   <data name="Refresh_Cancelled" xml:space="preserve"><value>Refresh was cancelled.</value></data>
-  <data name="Refresh_LotEdgeStep" xml:space="preserve"><value>Draw Lot Boundary again: the lot boundary was drawn before the site plan moved.</value></data>
+  <data name="Refresh_LotEdgeStep" xml:space="preserve"><value>Draw Lot Boundary again: the lot boundary wasn't on the lot when the site moved (edited by hand?), so it didn't follow.</value></data>
   <data name="Refresh_Rest" xml:space="preserve"><value>The rest was refreshed.</value></data>
-  <data name="Refresh_First" xml:space="preserve"><value>Refreshed first: the site plan had been moved or turned since the last Refresh.</value></data>
-  <data name="Refresh_FirstShared" xml:space="preserve"><value>Refreshed first: the site plan had been moved or turned, and is back on its coordinates.</value></data>
+  <data name="Refresh_First" xml:space="preserve"><value>Refreshed first: the site wasn't where {0} and true north put it, or the site plan had been moved.</value></data>
+  <data name="Refresh_FirstShared" xml:space="preserve"><value>Refreshed first: the coordinates or the site plan had been moved or turned; all is back on its real coordinates.</value></data>
   <data name="Refresh_From" xml:space="preserve"><value>From {0}.</value></data>
   <data name="Refresh_Context" xml:space="preserve"><value>Neighbouring buildings: {0} made again.</value></data>
-  <data name="Refresh_ContextSkipped" xml:space="preserve"><value>Neighbouring buildings: {0} made again; {1} outline(s) Revit couldn't extrude were skipped.</value></data>
+  <data name="Refresh_ContextSkipped" xml:space="preserve"><value>Neighbouring buildings: {0} made again; {1} building(s) Revit couldn't form were skipped.</value></data>
   <data name="Refresh_ContextUnreadable" xml:space="preserve"><value>Neighbouring buildings left as they were: those stored in the model can't be read. Shift+click Context Buildings to fetch them again.</value></data>
-  <data name="Refresh_RevitStopped" xml:space="preserve"><value>Nothing was refreshed: Revit stopped Refresh and showed its reason in the warning just before this one.</value></data>
+  <data name="Refresh_ContextStopped" xml:space="preserve"><value>Neighbouring buildings not moved: computing them was stopped, so they may stand apart from the lot. Refresh again to move them with it.</value></data>
+  <data name="Refresh_ContextFailed" xml:space="preserve"><value>Neighbouring buildings not moved: they couldn't be computed, so they may stand apart from the lot.</value></data>
 
   <!-- Receipts: Generate Terrain (LotTerrainCommand) -->
   <!-- The headline, by Settings' "Terrain level at": {0} the level's name, {1} its height -->
@@ -217,6 +229,7 @@ New address: {1} ({2} from the current address).</value></data>
        KeptOldNext {0} the Generate Terrain button's name -->
   <data name="Generate_AskRemake" xml:space="preserve"><value>The Toposolid has to be made again</value></data>
   <data name="Generate_AskRemakeContent" xml:space="preserve"><value>What it is made from has changed. {0} Made again, that is lost.</value></data>
+  <data name="Generate_AskRemakeEarlierContent" xml:space="preserve"><value>The lot and the terrain are the same, but an earlier version of Jega made it with all the points along the lot boundary, so its edge can have notches; made again, the edge follows the terrain. {0} That is lost if it is made again.</value></data>
   <data name="Generate_EditedKept" xml:space="preserve"><value>The Toposolid has been changed by hand and is kept as it is. {0} makes it again from the terrain.</value></data>
   <data name="Generate_AskEdited" xml:space="preserve"><value>The Toposolid has been changed by hand</value></data>
   <data name="Generate_AskEditedContent" xml:space="preserve"><value>{0} Made again from the terrain, that is lost.</value></data>
@@ -226,18 +239,32 @@ New address: {1} ({2} from the current address).</value></data>
   <data name="Generate_RemakeNote" xml:space="preserve"><value>From the terrain as it is now; what is listed above is lost.</value></data>
   <data name="Generate_KeepOld" xml:space="preserve"><value>Keep the old one</value></data>
   <data name="Generate_KeepOldNote" xml:space="preserve"><value>Nothing on it changes; the terrain isn't brought up to date now.</value></data>
+  <data name="Generate_KeepOldEarlierNote" xml:space="preserve"><value>Nothing on it changes, and Jega won't ask again.</value></data>
   <data name="Generate_KeptOld" xml:space="preserve"><value>The Toposolid and the Terrain level were kept as they are.</value></data>
   <data name="Generate_KeptOldNext" xml:space="preserve"><value>It no longer matches the terrain: {0} makes it again when you want.</value></data>
+  <data name="Generate_KeptOldEarlierNext" xml:space="preserve"><value>It is kept from now on, also by Refresh and {0}. To have its edge follow the terrain, delete it and click {0}.</value></data>
   <data name="Generate_LevelFellBackHouse" xml:space="preserve"><value>Settings puts the level at the highest terrain along the house, but there is no house on the lot: it is at the lowest point instead.</value></data>
   <data name="Generate_LevelFellBackAddress" xml:space="preserve"><value>Settings puts the level at the address point, but the address point is off the terrain: it is at the lowest point instead.</value></data>
   <data name="Generate_NotChecked" xml:space="preserve"><value>No point along the lot boundary could be measured on the Toposolid: check its heights by hand.</value></data>
   <data name="Generate_TerrainRange" xml:space="preserve"><value>Terrain {0} to {1} m DVR90.</value></data>
-  <data name="Generate_Points" xml:space="preserve"><value>{0} points along the lot boundary, {1} inside ({2} m apart).</value></data>
-  <data name="Generate_HolesLeftOut" xml:space="preserve"><value>{0} parcel(s) inside the lot left out (not part of it).</value></data>
+  <!-- {0} of {1}: edge points sent of all, {2} of {3}: nodes inside the lot sent of all, {4}: the spacing of the nodes (m) -->
+  <data name="Generate_Points" xml:space="preserve"><value>{0} of {1} points along the lot boundary and {2} of {3} nodes inside the lot (the height model's, every {4} m) sent to Revit.</value></data>
+  <!-- {0}: the tolerance inside the lot (Tolerances.ToposolidInsideMm) in mm, not rounded -->
+  <data name="Generate_Within" xml:space="preserve"><value>The Toposolid lies within {0} mm of the height model's points.</value></data>
+  <!-- {0}: the cap on the points (the project's MaxToposolidPoints), {1}: the largest deviation, whole mm rounded up -->
+  <data name="Generate_BudgetHit" xml:space="preserve"><value>Jega's cap of {0:N0} points in a Toposolid was reached, so Revit doesn't take too long: the points left out lie up to {1} mm off it. Terrain lines and elevations still use the whole grid.</value></data>
+  <data name="Generate_HolesLeftOut" xml:space="preserve"><value>{0} parcels inside the lot left out (not part of it).</value></data>
+  <data name="Generate_HolesLeftOutOne" xml:space="preserve"><value>A parcel inside the lot left out (not part of it).</value></data>
+  <data name="Generate_OwnParcelOnly" xml:space="preserve"><value>The lot has several parcels in BBR; the Toposolid covers the address's own only (see Known limitations in the guide).</value></data>
   <data name="Generate_Type" xml:space="preserve"><value>Type "{0}".</value></data>
   <data name="Generate_Checked" xml:space="preserve"><value>Check along the lot boundary: {0} of {1} points measured, largest deviation {2:0} mm.</value></data>
+  <data name="Generate_SagsBetween" xml:space="preserve"><value>The {0} points Revit has on the lot boundary are at most {1:0} mm off the terrain; between them the edge runs straight, up to {2:0} mm off it.</value></data>
   <data name="Generate_Shifted" xml:space="preserve"><value>Revit read the heights {0} m off; built again corrected.</value></data>
-  <data name="Generate_WhyAgain" xml:space="preserve"><value>Made again because the lot, the terrain, the placement or the thickness changed.</value></data>
+  <!-- {0}: the points Revit wouldn't add after Toposolid.Create -->
+  <data name="Generate_AddRefused" xml:space="preserve"><value>Revit wouldn't add {0:N0} of the points once the Toposolid was made: it is kept without them, coarser (jega.log says why). The next Generate Terrain or Refresh makes it again.</value></data>
+  <data name="Generate_WhyAgain" xml:space="preserve"><value>Made again because the lot, the terrain, the number of points, the placement or the thickness changed.</value></data>
+  <data name="Generate_WhyAgainEarlier" xml:space="preserve"><value>Made again with only the points the lot boundary needs: an earlier version of Jega made it with all of them.</value></data>
+  <data name="Generate_WhyAgainCoarse" xml:space="preserve"><value>Made again: last time Revit wouldn't add all the points, and it was coarser.</value></data>
   <data name="Generate_RevitWarnings" xml:space="preserve"><value>Revit's warnings (ignored): {0} Overlaps are other Toposolids or floors on the lot.</value></data>
   <data name="Generate_Kept" xml:space="preserve"><value>Toposolid kept: nothing it's made from has changed.</value></data>
   <data name="Generate_KeptLevelMoved" xml:space="preserve"><value>Toposolid kept; the Terrain level moved to its new place (Settings).</value></data>
@@ -245,7 +272,8 @@ New address: {1} ({2} from the current address).</value></data>
   <data name="Generate_MovedDown" xml:space="preserve"><value>Toposolid moved down {0} m, not made again.</value></data>
   <data name="Generate_Stay" xml:space="preserve"><value>The spot elevations, dimensions and tags on it stay.</value></data>
   <data name="Generate_ZeroWas" xml:space="preserve"><value>Revit's 0 was {0} m DVR90, now {1}.</value></data>
-  <data name="Generate_WholeLot" xml:space="preserve"><value>Toposolid over the whole lot: Revit couldn't leave out the {0} parcel(s) inside it that aren't part of the lot.</value></data>
+  <data name="Generate_WholeLot" xml:space="preserve"><value>Toposolid over the whole lot: Revit couldn't leave out the {0} parcels inside it that aren't part of the lot.</value></data>
+  <data name="Generate_WholeLotOne" xml:space="preserve"><value>Toposolid over the whole lot: Revit couldn't leave out the parcel inside it that isn't part of the lot.</value></data>
   <data name="Generate_CutByHand" xml:space="preserve"><value>Cut it out by hand if needed (Edit Sketch).</value></data>
   <data name="Generate_NoLot" xml:space="preserve"><value>No Toposolid was made: Jega found no lot.</value></data>
   <data name="Generate_NoLotStep" xml:space="preserve"><value>Use Load from Address, or import a site plan DXF with the lot on the layer {0}.</value></data>
@@ -254,20 +282,29 @@ New address: {1} ({2} from the current address).</value></data>
   <data name="Generate_NoTypeStep" xml:space="preserve"><value>Get one with Manage > Transfer Project Standards from a project or template that has a Toposolid type.</value></data>
   <data name="Generate_OffTerrain" xml:space="preserve"><value>No Toposolid was made: part of the lot lies outside the loaded terrain.</value></data>
   <data name="Generate_OffTerrainWhy" xml:space="preserve"><value>The loaded terrain doesn't cover the whole lot. Load one that does: Load from Address, or a terrain file of your own that covers it.</value></data>
+  <!-- The waiting window while the points are computed (WorkWindow); Computing {0}: how far, in per cent. Stopped: cancelled in the window; ComputeFailed: failed there -->
+  <data name="Generate_WindowTitle" xml:space="preserve"><value>Jega – Generate Terrain</value></data>
+  <data name="Generate_Computing" xml:space="preserve"><value>Computing the Toposolid's points on the lot … {0} %</value></data>
+  <data name="Generate_ComputingLevels" xml:space="preserve"><value>Computing the terrain's heights for Levels … {0} %</value></data>
+  <data name="Generate_Stopped" xml:space="preserve"><value>No Toposolid was made: the computation was stopped.</value></data>
+  <!-- …Kept: stopped or failed while a Toposolid from before stands; Step only from Refresh and Settings -->
+  <data name="Generate_StoppedKept" xml:space="preserve"><value>The Toposolid wasn't made again: the computation was stopped.</value></data>
+  <data name="Generate_ComputeFailedKept" xml:space="preserve"><value>The Toposolid wasn't made again: the computation failed.</value></data>
+  <data name="Generate_StoppedKeptStep" xml:space="preserve"><value>Run Generate Terrain to make it again.</value></data>
+  <data name="Generate_ComputeFailed" xml:space="preserve"><value>No Toposolid was made: the computation failed.</value></data>
   <data name="Generate_Failed" xml:space="preserve"><value>Revit couldn't make the Toposolid, so nothing was changed.</value></data>
   <data name="Generate_FailedWhy" xml:space="preserve"><value>This usually happens when the lot boundary crosses itself, or another Toposolid overlaps it. Check the site plan's lot, then Generate Terrain again.</value></data>
-  <data name="Generate_RevitStopped" xml:space="preserve"><value>Nothing was changed: Revit stopped Generate Terrain and showed its reason in the warning just before this one.</value></data>
 
   <!-- Receipts: Draw Lot Boundary (LotEdgeCommand); the elevations window is its receipt -->
   <data name="LotEdge_OpenPlan" xml:space="preserve"><value>Open a floor plan or site plan first: the lot boundary is drawn in the active plan view.</value></data>
   <data name="LotEdge_NoLot" xml:space="preserve"><value>No lot boundary was drawn: Jega found no lot.</value></data>
   <data name="LotEdge_NoLotStep" xml:space="preserve"><value>Use Load from Address, or import a site plan DXF with the lot on the layer {0}.</value></data>
   <data name="LotEdge_AgainStep" xml:space="preserve"><value>Draw Lot Boundary again.</value></data>
-  <data name="LotEdge_WithoutHole" xml:space="preserve"><value>Lot boundary drawn, but without the hole: Revit couldn't leave out the parcel inside the lot that isn't part of it (it touches the lot's own boundary).</value></data>
+  <data name="LotEdge_WithoutHoles" xml:space="preserve"><value>Lot boundary drawn, but without the holes: Revit couldn't leave out the {0} parcels inside the lot that aren't part of it.</value></data>
+  <data name="LotEdge_WithoutHolesOne" xml:space="preserve"><value>Lot boundary drawn, but without the hole: Revit couldn't leave out the parcel inside the lot that isn't part of it.</value></data>
   <data name="LotEdge_CutByHand" xml:space="preserve"><value>Cut it out by hand if needed (Edit Boundary).</value></data>
   <data name="LotEdge_Failed" xml:space="preserve"><value>Revit couldn't draw the lot boundary, so nothing was changed.</value></data>
   <data name="LotEdge_FailedWhy" xml:space="preserve"><value>This usually happens when the lot boundary touches or crosses itself. Check the site plan's lot, then Draw Lot Boundary again.</value></data>
-  <data name="LotEdge_RevitStopped" xml:space="preserve"><value>Nothing was changed: Revit stopped Draw Lot Boundary and showed its reason in the warning just before this one.</value></data>
   <data name="LotEdge_NothingToMeasure" xml:space="preserve"><value>The lot boundary has nothing to measure.</value></data>
   <data name="LotEdge_WindowTitle" xml:space="preserve"><value>Jega – Lot Boundary Elevations</value></data>
   <data name="LotEdge_WindowNote" xml:space="preserve"><value>Elevation = terrain + offset, m DVR90. Guide values from Danmarks Højdemodel ({0}); verify by survey.</value></data>
@@ -300,13 +337,11 @@ For the fall and slope of every piece and HIGH / LOW as well, use "{1}" instead 
 
 Move, change or delete the lines and the elevations follow. Settings &gt; Elevations &gt; "Offset" is added to every elevation.</value></data>
   <data name="TerrainLine_FirstRunCross" xml:space="preserve"><value>Each elevation gets a cross at its point (the annotation family "{0}").</value></data>
-  <!-- The labels (TerrainLines): why they weren't updated, and the words on the plan before the highest and lowest elevation -->
+  <!-- The labels (TerrainLines): why they weren't updated -->
   <data name="TerrainLine_Unreadable" xml:space="preserve"><value>Terrain line elevations not updated: the terrain stored in the model can't be read. Load it again (Load from Address or Load Terrain CSV File).</value></data>
-  <data name="TerrainLine_High" xml:space="preserve"><value>HIGH</value></data>
-  <data name="TerrainLine_Low" xml:space="preserve"><value>LOW</value></data>
-  <!-- The updater (TerrainLineUpdater): an edit it couldn't follow ({0}: the error's type, {1}: its message), and its
+  <!-- The updater (TerrainLineUpdater): an edit it couldn't follow ({0}: the error's message), and its
        name and description as Revit shows them -->
-  <data name="TerrainLine_UpdateFailed" xml:space="preserve"><value>The terrain line elevations couldn't be updated after an edit ({0}: {1}). Details in %APPDATA%\Jega\jega.log.</value></data>
+  <data name="TerrainLine_UpdateFailed" xml:space="preserve"><value>The terrain line elevations couldn't be updated after an edit ({0}). Details in %APPDATA%\Jega\jega.log.</value></data>
   <data name="TerrainLine_UpdaterName" xml:space="preserve"><value>Jega terrain lines</value></data>
   <!-- A shared model: a view's labels left as they are. {0}: the view's name; Borrowed {1}: who is editing them -->
   <data name="TerrainLine_Borrowed" xml:space="preserve"><value>The terrain line labels in "{0}" weren't updated: {1} is editing them. Once {1} has synchronized: Reload Latest, then click Terrain Line in that plan.</value></data>
@@ -316,21 +351,23 @@ Move, change or delete the lines and the elevations follow. Settings &gt; Elevat
   <!-- Receipts: Context Buildings (ContextCommand) -->
   <data name="Context_LoadFirst" xml:space="preserve"><value>Use Load from Address first: the buildings are fetched around its lot.</value></data>
   <data name="Context_Made" xml:space="preserve"><value>Made {0} neighbouring buildings as masses (Generic Models).</value></data>
-  <data name="Context_Skipped" xml:space="preserve"><value>{0} outline(s) Revit couldn't extrude were skipped.</value></data>
+  <data name="Context_Skipped" xml:space="preserve"><value>{0} building(s) Revit couldn't form were skipped.</value></data>
   <data name="Context_Toggle" xml:space="preserve"><value>Click Context Buildings again to hide them; Shift+click to fetch them again.</value></data>
   <data name="Context_Heights" xml:space="preserve"><value>Generic Models. Heights from Danmarks Højdemodel: indicative (a tree over a roof reads high).</value></data>
   <data name="Context_AnswerUnreadable" xml:space="preserve"><value>No neighbouring buildings were made: Datafordeleren's answer couldn't be read.</value></data>
-  <data name="Context_AnswerUnreadableStep" xml:space="preserve"><value>Try again later; if it keeps failing, please report it.</value></data>
+  <data name="Context_ComputeFailed" xml:space="preserve"><value>No neighbouring buildings were made: they couldn't be computed.</value></data>
   <data name="Context_StoredUnreadable" xml:space="preserve"><value>No neighbouring buildings were made: those stored in the model can't be read.</value></data>
   <data name="Context_StoredUnreadableStep" xml:space="preserve"><value>Shift+click Context Buildings to fetch them again.</value></data>
-  <data name="Context_RevitStopped" xml:space="preserve"><value>No neighbouring buildings were made: Revit stopped Context Buildings and showed its reason in the warning just before this one.</value></data>
-  <!-- The waiting window while fetching (FetchWindow); Unexpected {0}: the error's type, {1}: its message -->
+  <!-- The waiting window while fetching them (WorkWindow) -->
   <data name="Context_WindowTitle" xml:space="preserve"><value>Jega – Context Buildings</value></data>
   <data name="Context_Fetching" xml:space="preserve"><value>Fetching the buildings around the lot and their heights …</value></data>
-  <data name="Context_Cancel" xml:space="preserve"><value>Cancel</value></data>
-  <data name="Context_NothingLoaded" xml:space="preserve"><value>Nothing was loaded.</value></data>
-  <data name="Context_Unexpected" xml:space="preserve"><value>Something unexpected went wrong ({0}: {1}).</value></data>
-  <data name="Context_Close" xml:space="preserve"><value>Close</value></data>
+  <data name="Context_Computing" xml:space="preserve"><value>Computing the roofs and walls of the buildings around the lot … {0} %</value></data>
+  <!-- The waiting window round work off Revit's thread (WorkWindow): its button, and what it says when the work failed -->
+  <data name="Work_Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Work_NothingChanged" xml:space="preserve"><value>Nothing was changed.</value></data>
+  <data name="Work_RefreshGoesOn" xml:space="preserve"><value>The context buildings couldn't be computed; Refresh goes on with the rest.</value></data>
+  <data name="Work_RefreshTerrainGoesOn" xml:space="preserve"><value>The terrain couldn't be computed; Refresh goes on with the rest.</value></data>
+  <data name="Work_Close" xml:space="preserve"><value>Close</value></data>
 
   <!-- Receipts: Export (ExportCommand) -->
   <data name="Export_Done" xml:space="preserve"><value>Exported to {0}.</value></data>
@@ -355,7 +392,56 @@ Move, change or delete the lines and the elevations follow. Settings &gt; Elevat
   <data name="Settings_TabLevels" xml:space="preserve"><value>Elevations (±0.00)</value></data>
   <data name="Settings_TabPlan" xml:space="preserve"><value>Site plan &amp; terrain</value></data>
   <data name="Settings_TabLayers" xml:space="preserve"><value>Layers</value></data>
-  <data name="Settings_TabData" xml:space="preserve"><value>Data access</value></data>
+  <data name="Settings_TabJega" xml:space="preserve"><value>Jega</value></data>
+  <data name="Settings_ThisPc" xml:space="preserve"><value>On this PC</value></data>
+  <data name="Settings_ThisProject" xml:space="preserve"><value>Jega in the model</value></data>
+  <data name="Model_Address" xml:space="preserve"><value>{0} · fetched {1:d}</value></data>
+  <data name="Model_AddressNoDate" xml:space="preserve"><value>{0}</value></data>
+  <data name="Model_NoAddress" xml:space="preserve"><value>No address loaded here.</value></data>
+  <data name="Model_Hint" xml:space="preserve"><value>Hover over a line to see what clearing it loses; Undo (Ctrl+Z) brings it back.</value></data>
+  <data name="Model_ElementsNoSize" xml:space="preserve"><value>Revit doesn't tell what elements weigh: counted instead.</value></data>
+  <data name="Model_NotKept" xml:space="preserve"><value>not in the model</value></data>
+  <data name="Model_Unreadable" xml:space="preserve"><value>can't be read: {0}</value></data>
+  <data name="Model_Sum" xml:space="preserve"><value>Total {0}</value></data>
+  <data name="Model_Total" xml:space="preserve"><value>Jega's data: {0}, of the file's {1} when it was last saved.</value></data>
+  <data name="Model_TotalNoFile" xml:space="preserve"><value>Jega's data: {0}. The file's size isn't known (not saved yet, or not on this PC).</value></data>
+  <data name="Model_surroundings" xml:space="preserve"><value>Surroundings</value></data>
+  <data name="Model_surroundings_Content" xml:space="preserve"><value>{0} layers, {1} buildings, {2} house numbers</value></data>
+  <data name="Model_surroundings_Loses" xml:space="preserve"><value>The site plan can't be drawn again (layers, Settings) until Load from Address runs again.</value></data>
+  <data name="Model_terrain" xml:space="preserve"><value>Terrain</value></data>
+  <data name="Model_terrain_Content" xml:space="preserve"><value>{0:N0} points, {1:0.##} m apart</value></data>
+  <data name="Model_terrain_Loses" xml:space="preserve"><value>Generate Terrain, terrain lines and Refresh need a terrain again; the elevation labels go now.</value></data>
+  <data name="Model_context" xml:space="preserve"><value>Neighbours (surface)</value></data>
+  <data name="Model_context_Content" xml:space="preserve"><value>{0} buildings, surface {1:0} × {2:0} m</value></data>
+  <data name="Model_context_ContentNoSurface" xml:space="preserve"><value>{0} buildings, no surface</value></data>
+  <data name="Model_context_Loses" xml:space="preserve"><value>Neighbours fetches them again; Refresh can't make the masses again until then.</value></data>
+  <data name="Model_facts" xml:space="preserve"><value>Plandata facts</value></data>
+  <data name="Model_facts_Content" xml:space="preserve"><value>{0} plans, {1} BBR buildings, {2} building cases</value></data>
+  <data name="Model_facts_Loses" xml:space="preserve"><value>Plandata opens only after it has fetched again.</value></data>
+  <data name="Model_siteplan" xml:space="preserve"><value>Site plan (import)</value></data>
+  <data name="Model_siteplan_Content" xml:space="preserve"><value>{0} import, {1} layers</value></data>
+  <data name="Model_siteplan_Loses" xml:space="preserve"><value>The drawing goes; Refresh offers to draw it again from the surroundings.</value></data>
+  <data name="Model_masses" xml:space="preserve"><value>Neighbours (masses)</value></data>
+  <data name="Model_masses_Content" xml:space="preserve"><value>{0} masses, {1:N0} triangles</value></data>
+  <data name="Model_masses_Loses" xml:space="preserve"><value>Neighbours shows them again from what is kept.</value></data>
+  <data name="Model_ground" xml:space="preserve"><value>Toposolid etc.</value></data>
+  <data name="Model_ground_Content" xml:space="preserve"><value>{0} Toposolid ({1:N0} points in Revit), {2} level, {3} lot boundary</value></data>
+  <data name="Model_ground_Loses" xml:space="preserve"><value>Generate Terrain and Draw Lot Boundary make them again. A copy you made, a Toposolid with something hosted on it, or a level with your own work on it, stays.</value></data>
+  <data name="Model_Clear" xml:space="preserve"><value>Clear selected…</value></data>
+  <data name="Model_ClearAll" xml:space="preserve"><value>Clear all…</value></data>
+  <data name="Model_ClearAsk" xml:space="preserve"><value>Clear {0}? Undo (Ctrl+Z) brings it back.</value></data>
+  <data name="Model_ClearYes" xml:space="preserve"><value>Clear</value></data>
+  <data name="Model_ClearNone" xml:space="preserve"><value>Tick what to clear first.</value></data>
+  <data name="Model_ClearAllNone" xml:space="preserve"><value>Jega keeps nothing in this model to clear.</value></data>
+  <data name="Model_Cleared" xml:space="preserve"><value>Cleared: {0}.</value></data>
+  <data name="Model_NothingCleared" xml:space="preserve"><value>Nothing was cleared.</value></data>
+  <data name="Model_Borrowed" xml:space="preserve"><value>Left alone, {1} has borrowed it: {0}.</value></data>
+  <data name="Model_NotCurrent" xml:space="preserve"><value>Left alone, changed in the central model since your last Reload Latest: {0}.</value></data>
+  <data name="Model_LevelKept" xml:space="preserve"><value>The level {0} stays: something else is on it, or its plan is on a sheet.</value></data>
+  <data name="Model_LevelActive" xml:space="preserve"><value>The level {0} stays: one of its plans is the view open now. Open another view and clear it again.</value></data>
+  <data name="Model_ToposolidKept" xml:space="preserve"><value>The Toposolid {0} stays: something is hosted on it or subdivides it, and would go with it.</value></data>
+  <data name="Model_ClearFailed" xml:space="preserve"><value>Nothing was cleared: Revit stopped it ({0}).</value></data>
+  <data name="Undo_Cleanup" xml:space="preserve"><value>Jega: Clear the model</value></data>
   <data name="Settings_Ok" xml:space="preserve"><value>OK</value></data>
   <data name="Settings_Cancel" xml:space="preserve"><value>Cancel</value></data>
   <!-- The language list top right (ProjectLanguage); its names are Config's Languages -->
@@ -367,12 +453,18 @@ Move, change or delete the lines and the elevations follow. Settings &gt; Elevat
   <!-- Settings: warnings on top, and what OK reports -->
   <data name="Settings_WarnOptionsUnreadable" xml:space="preserve"><value>The project's saved settings couldn't be read. The window shows the defaults; OK saves them in their place.</value></data>
   <data name="Settings_WarnMachineUnreadable" xml:space="preserve"><value>{0} The window shows the defaults; OK saves them in its place.</value></data>
-  <data name="Settings_WarnKeyUnreadable" xml:space="preserve"><value>Your Datafordeler key is stored, but this Windows user can't read it (saved by another user, or on another PC). Enter it again under Data access.</value></data>
+  <data name="Settings_WarnKeyUnreadable" xml:space="preserve"><value>Your Datafordeler key is stored, but this Windows user can't read it (saved by another user, or on another PC). Enter it again under Jega.</value></data>
   <data name="Settings_MachineSaveFailed" xml:space="preserve"><value>The settings on this PC couldn't be saved ({0}): {1}</value></data>
   <data name="Settings_NowAbsolute" xml:space="preserve"><value>Absolute elevations: Revit's 0 is 0.00 m DVR90.</value></data>
   <data name="Settings_NowRelative" xml:space="preserve"><value>The floor (±0.00, Revit's 0) is at {0} m DVR90.</value></data>
   <data name="Settings_NowOnLevel" xml:space="preserve"><value>{0} on &quot;{1}&quot;: Revit's 0 is at {2} m DVR90.</value></data>
   <data name="Settings_NotSaved" xml:space="preserve"><value>The settings weren't saved: Revit stopped them and showed its reason in the warning just before this one.</value></data>
+  <data name="Settings_RedrawTempFolder" xml:space="preserve"><value>The settings weren't saved: the site plan couldn't be written to the temp folder.</value></data>
+  <data name="Settings_RedrawTempFolderNext" xml:space="preserve"><value>Check that Windows' temp folder can be written to, then make the change again.</value></data>
+  <data name="Settings_RedrawStoredData" xml:space="preserve"><value>The settings weren't saved: the site plan couldn't be drawn again, as what the model keeps of the site can't be read.</value></data>
+  <data name="Settings_RedrawStoredDataNext" xml:space="preserve"><value>Run Load from Address again.</value></data>
+  <data name="Settings_RedrawRevit" xml:space="preserve"><value>The settings weren't saved: Revit couldn't import the new site plan.</value></data>
+  <data name="Settings_RedrawRevitNext" xml:space="preserve"><value>Try again; if it goes on, run Load from Address again. Details in %APPDATA%\Jega\jega.log.</value></data>
   <data name="Settings_NotApplied" xml:space="preserve"><value>Saved, but not applied: {0}</value></data>
   <data name="Settings_Saved" xml:space="preserve"><value>Settings saved.</value></data>
   <data name="Settings_SavedAndRefreshed" xml:space="preserve"><value>Settings saved, and the site refreshed.</value></data>
@@ -390,6 +482,17 @@ Move, change or delete the lines and the elevations follow. Settings &gt; Elevat
   <data name="Location_AnchorBase" xml:space="preserve"><value>Project Base Point</value></data>
   <data name="Location_AnchorOrigin" xml:space="preserve"><value>Internal Origin</value></data>
   <data name="Location_WillMove" xml:space="preserve"><value>When you press OK, the site plan moves: {0}.</value></data>
+  <!-- What OK does with the site for the point chosen (AnchorMove.Said). {0}: the point (Location_Anchor*), in WillLandOnPoint the place (Place_*); {1}: km; {2}: the point to choose (AnchoredPlace.BackTo) -->
+  <data name="Location_WillLandOnPoint" xml:space="preserve"><value>There is no site yet. Load from Address lays {0}.</value></data>
+  <data name="Location_WillLandOnBase" xml:space="preserve"><value>There is no site yet. {0} lies over 10 km from the Project Base Point, so Load from Address lays it on the Project Base Point.</value></data>
+  <data name="Location_WillLandOnBaseOut" xml:space="preserve"><value>There is no site yet. {0} lies over 10 km from the Internal Origin, so Load from Address lays it on the Project Base Point.</value></data>
+  <data name="Location_WillLandOnOrigin" xml:space="preserve"><value>There is no site yet. {0} lies over 10 km from the Internal Origin, so Load from Address lays it on the Internal Origin.</value></data>
+  <data name="Location_WillLandOnOriginBothOut" xml:space="preserve"><value>There is no site yet. {0} and the Project Base Point both lie over 10 km from the Internal Origin, so Load from Address lays it on the Internal Origin.</value></data>
+  <data name="Location_WillStay" xml:space="preserve"><value>{0} lies {1:N1} km from the site. When you press OK, the site stays where it is and follows {0} from here.</value></data>
+  <data name="Location_WillStayPointOut" xml:space="preserve"><value>{0} lies {1:N1} km from the Internal Origin, and Jega only lays the site on a point within 10 km of the Internal Origin. When you press OK, the site stays where it is and follows {0} from here.</value></data>
+  <data name="Location_WillStaySiteOut" xml:space="preserve"><value>The site lies {1:N1} km from the Internal Origin, and {0} lies out there too. When you press OK, the site stays where it is; choose {2} to bring it in.</value></data>
+  <!-- After the text above, when OK asks whether to put the project's own coordinates back -->
+  <data name="Location_RecountedOnPutBack" xml:space="preserve"><value>If you put the previous coordinates back after OK, this is worked out again with them.</value></data>
   <data name="Location_WillGeoreference" xml:space="preserve"><value>The project has no real-world coordinates yet. When you press OK, Jega gives it them: the origin on the Project Base Point gets E {0:N0}, N {1:N0} (ETRS89/UTM32), and true north follows the coordinates. Links placed by shared coordinates follow.</value></data>
   <data name="Coordinates_Ask" xml:space="preserve"><value>Put the project's previous coordinates back?</value></data>
   <!-- {0} m and {1}°: how far the project's coordinates move back and turn (at Revit's 0); links follow the same -->
@@ -405,7 +508,9 @@ Move, change or delete the lines and the elevations follow. Settings &gt; Elevat
   <data name="Location_TrueNorth" xml:space="preserve"><value>True north</value></data>
   <data name="Location_NorthProject" xml:space="preserve"><value>{0:0.00}° (the project's)</value></data>
   <data name="Location_NorthShared" xml:space="preserve"><value>{0:0.00}° (from the coordinates)</value></data>
-  <data name="Location_HowToFit" xml:space="preserve"><value>To fit it to the building: rotate and move the imported site plan, then press Refresh; the terrain follows. Work Direction sets Project North as you like.</value></data>
+  <!-- {0}: the point the site follows (Location_AnchorSurvey/Base) -->
+  <data name="Location_HowToFit" xml:space="preserve"><value>To fit the site to the building: move {0}, or turn true north (Rotate True North), then press Refresh; the terrain, the site plan and the rest follow. The site plan is only a drawing: move it and Refresh puts it back. Work Direction sets Project North as you like.</value></data>
+  <data name="Location_HowToFitOrigin" xml:space="preserve"><value>The Internal Origin never moves: choose Survey Point or Project Base Point to be able to move the site. Turn true north (Rotate True North) to turn it, then press Refresh. Work Direction sets Project North as you like.</value></data>
 
   <!-- Settings > Elevations (keys Levels_*: the tab's old name) -->
   <data name="Levels_About" xml:space="preserve"><value>Which height is Revit's 0. Saved in the project.</value></data>
@@ -467,11 +572,19 @@ E.g. floor 10.13 and terrain 9.50 → the terrain sits at −0.63.</value></data
   <data name="Levels_OnLevelChoose" xml:space="preserve"><value>Terrain point on a level: choose a point of the terrain and a level.</value></data>
 
   <!-- Settings > Site plan & terrain -->
-  <data name="Plan_About" xml:space="preserve"><value>Saved in the project. A change to the margin, the setback or the paper lying straight draws the site plan in the model again at OK (nothing is fetched).</value></data>
+  <data name="Plan_About" xml:space="preserve"><value>Saved in the project. Choosing a level, or a change to the margin, the setback or the paper lying straight, draws the site plan in the model again at OK (nothing is fetched).</value></data>
   <data name="Plan_SitePlan" xml:space="preserve"><value>Site plan</value></data>
-  <data name="Plan_Import" xml:space="preserve"><value>Import the site plan into the active plan view</value></data>
-  <data name="Plan_ViewOnly" xml:space="preserve"><value>Only in that view (off: in every view, upper floors and 3D too; from the next Load from Address)</value></data>
-  <data name="Plan_PaperStraight" xml:space="preserve"><value>The paper lies straight in the view (only the map turns)</value></data>
+  <data name="Plan_Import" xml:space="preserve"><value>Import the site plan</value></data>
+  <data name="Plan_ViewOnly" xml:space="preserve"><value>Only in that plan</value></data>
+  <data name="Plan_ViewOnlyNote" xml:space="preserve"><value>Off: in every view, upper floors and 3D too, and on the plan's level. Changed, the site plan is drawn again at OK.</value></data>
+  <data name="Plan_Level" xml:space="preserve"><value>Plan</value></data>
+  <data name="Plan_LevelActive" xml:space="preserve"><value>The active view</value></data>
+  <data name="Plan_LevelGone" xml:space="preserve"><value>(deleted level)</value></data>
+  <!-- Plan_LevelNoPlan and Plan_LevelMoved: {0} the floor plan's name, {1} the name of its level, which the site plan stands on -->
+  <data name="Plan_LevelNoPlan" xml:space="preserve"><value>The chosen level has no floor plan (or is gone): the site plan is in "{0}", on level {1}.</value></data>
+  <data name="Plan_LevelMoved" xml:space="preserve"><value>The site plan was drawn again on level {1}, in its floor plan "{0}".</value></data>
+  <data name="Plan_LevelLater" xml:space="preserve"><value>The site plan stays where it is; the active view applies from the next Load from Address.</value></data>
+  <data name="Plan_PaperStraight" xml:space="preserve"><value>The paper lies straight (only the map turns)</value></data>
   <data name="Plan_PaperStraightNote" xml:space="preserve"><value>Off: the whole site plan turns as one, drawn north up and turned when imported. Export always writes north up.</value></data>
   <data name="Plan_ImportNote" xml:space="preserve"><value>Off: nothing is imported. Export (in the ribbon) writes the DXF.</value></data>
   <data name="Plan_Margin" xml:space="preserve"><value>Margin around the lot</value></data>
@@ -488,6 +601,8 @@ E.g. floor 10.13 and terrain 9.50 → the terrain sits at −0.63.</value></data
   <data name="Plan_SpacingInsideUnit" xml:space="preserve"><value>mm, on the 400 mm terrain grid</value></data>
   <data name="Plan_SpacingEdge" xml:space="preserve"><value>Point spacing along the lot boundary</value></data>
   <data name="Plan_SpacingEdgeUnit" xml:space="preserve"><value>mm at most, and at every corner</value></data>
+  <data name="Plan_MaxPoints" xml:space="preserve"><value>Most points in the Toposolid</value></data>
+  <data name="Plan_MaxPointsUnit" xml:space="preserve"><value>more is closer, but Revit is slower</value></data>
 
   <data name="Plan_Context" xml:space="preserve"><value>Neighbouring buildings</value></data>
   <data name="Plan_ContextLot" xml:space="preserve"><value>Include the buildings on the lot</value></data>
@@ -503,7 +618,7 @@ E.g. floor 10.13 and terrain 9.50 → the terrain sits at −0.63.</value></data
   <data name="Layers_RoofBoth" xml:space="preserve"><value>Ridge over eaves, where they fit</value></data>
   <data name="Layers_RoofRidge" xml:space="preserve"><value>Ridge only</value></data>
   <data name="Layers_RoofSkip" xml:space="preserve"><value>Leave out a roof height with no room (else it goes on the building's middle, over other texts)</value></data>
-  <data name="Layers_Later" xml:space="preserve"><value>There is no site plan import in the model to draw again, so the chosen layers are used at the next Load from Address and by Export.</value></data>
+  <data name="Layers_Later" xml:space="preserve"><value>There is no site plan import in the model to draw again, so what was chosen for the site plan is used at the next Load from Address and by Export.</value></data>
   <data name="Layer_SKEL" xml:space="preserve"><value>Neighbouring lots' boundaries</value></data>
   <data name="Layer_BYGNINGER" xml:space="preserve"><value>Buildings on the lot</value></data>
   <data name="Layer_BYGNINGER_NABO" xml:space="preserve"><value>Neighbouring buildings</value></data>
@@ -519,6 +634,7 @@ E.g. floor 10.13 and terrain 9.50 → the terrain sits at −0.63.</value></data
   <data name="Layer_BROENDE" xml:space="preserve"><value>Manhole covers with cover level (GeoDanmark; the kind isn't known)</value></data>
   <data name="Layer_RISTE" xml:space="preserve"><value>Road gullies with level (GeoDanmark)</value></data>
   <data name="Layer_HUSNUMRE" xml:space="preserve"><value>House numbers in the buildings (Danmarks Adresseregister)</value></data>
+  <data name="Layer_BYGNINGSNR" xml:space="preserve"><value>Building numbers on the lot (BBR's, in the key by the scale bar)</value></data>
   <data name="Layer_VEJNAVNE" xml:space="preserve"><value>Street names (Danmarks Adresseregister)</value></data>
   <data name="Layer_TRAEER" xml:space="preserve"><value>Trees, tree groups and woods (GeoDanmark; seen from the air, no species)</value></data>
   <data name="Layer_HEGN" xml:space="preserve"><value>Hedges and fences (GeoDanmark)</value></data>
@@ -526,7 +642,7 @@ E.g. floor 10.13 and terrain 9.50 → the terrain sits at −0.63.</value></data
   <data name="Layer_RAMME" xml:space="preserve"><value>Frame, north arrow and scale bar</value></data>
   <data name="Layer_TEKST" xml:space="preserve"><value>Texts: parcel numbers, notes, the legend's words</value></data>
 
-  <!-- Settings > Data access -->
+  <!-- Settings > Jega > On this PC -->
   <data name="Data_About" xml:space="preserve"><value>Saved on this PC only, never in the project file.</value></data>
   <data name="Data_Key" xml:space="preserve"><value>Datafordeler API key</value></data>
   <data name="Data_Test" xml:space="preserve"><value>Test</value></data>
@@ -537,9 +653,13 @@ E.g. floor 10.13 and terrain 9.50 → the terrain sits at −0.63.</value></data
   <!-- The address search found the address through the fallback; {1}: why, "400, unknown token" (Fetch_FallbackWhy*) -->
   <data name="Data_TestOkVia" xml:space="preserve"><value>✓ {0}: OK via Datafordeleren ({1})</value></data>
   <data name="Data_TestFailed" xml:space="preserve"><value>✗ {0}: {1}</value></data>
-  <data name="Data_TestError" xml:space="preserve"><value>The test went wrong ({0}: {1}).</value></data>
   <data name="Data_Token" xml:space="preserve"><value>Adressevælger token</value></data>
   <data name="Data_TokenNote" xml:space="preserve"><value>Leave empty for the default ({0}), which works for everyone for now.</value></data>
+  <!-- The log: Open folder is Failed_OpenFolder. The path written with %APPDATA%, as in Failed_Content, so a screenshot shows no user name -->
+  <data name="Data_Log" xml:space="preserve"><value>Log</value></data>
+  <data name="Data_OpenLog" xml:space="preserve"><value>Open the log</value></data>
+  <data name="Data_Report" xml:space="preserve"><value>Report a fault</value></data>
+  <data name="Data_ReportNote" xml:space="preserve"><value>The log is in %APPDATA%\Jega\jega.log and never leaves your PC unless you send it yourself. Report a fault opens GitHub: attach jega.log, but look through it first, as it has the addresses you searched for.</value></data>
 
   <!-- Context: the masses -->
   <data name="Context_Comment" xml:space="preserve"><value>Jega context: {0} m high, from Danmarks Højdemodel (indicative)</value></data>
@@ -557,10 +677,9 @@ E.g. floor 10.13 and terrain 9.50 → the terrain sits at −0.63.</value></data
   <data name="Redraw_DoneLanguage" xml:space="preserve"><value>The site plan was drawn again in {0}.</value></data>
   <data name="Redraw_DoneLayers" xml:space="preserve"><value>The site plan was drawn again with the chosen settings.</value></data>
   <data name="Redraw_NoView" xml:space="preserve"><value>The site plan wasn't drawn again: the model has no floor plan to import it in.</value></data>
-  <data name="Redraw_Failed" xml:space="preserve"><value>The site plan couldn't be drawn again ({0}). Undo, or run Load from Address again.</value></data>
   <data name="Redraw_Nothing" xml:space="preserve"><value>The site plan wasn't drawn again: no site plan from Load from Address in the model.</value></data>
 
-  <!-- What lands where, by Settings > Georeference (Placement.Describe). Always the point and the anchor, so the anchor
+  <!-- What lands where, by Settings > Georeference (AnchorPoint.Describe). Always the point and the anchor, so the anchor
        is said outright; used after a colon or in brackets, never mid-sentence. -->
   <data name="Place_AddressOnSurvey" xml:space="preserve"><value>the address point on the Survey Point</value></data>
   <data name="Place_AddressOnBase" xml:space="preserve"><value>the address point on the Project Base Point</value></data>
@@ -568,28 +687,52 @@ E.g. floor 10.13 and terrain 9.50 → the terrain sits at −0.63.</value></data
   <data name="Place_Real" xml:space="preserve"><value>the address point at its real coordinates</value></data>
 
   <!-- Placement: where the site is. {place}: a Place_* -->
-  <!-- Refresh: the site plan import's place kept (Remember) -->
-  <data name="Placement_SeveralMarked" xml:space="preserve"><value>{0} site plan imports (a copy?): delete all but one, then Refresh. Until then the terrain stays where it was.</value></data>
-  <data name="Placement_SeveralWithLot" xml:space="preserve"><value>{0} imports with a lot (layer {1}): keep the site plan only, then Refresh. Until then the terrain stays where it was.</value></data>
-  <data name="Placement_Mirrored" xml:space="preserve"><value>The site plan import is mirrored: the terrain can't follow it. Mirror it back, then Refresh. Until then the terrain stays where it was.</value></data>
-  <data name="Placement_Follows" xml:space="preserve"><value>The terrain follows the site plan: moved {0:0.00} m, turned {1:0.0}°.</value></data>
+  <!-- Refresh: the site laid on its anchor, the import put back (FollowAnchor) -->
+  <data name="Placement_SeveralMarked" xml:space="preserve"><value>{0} site plan imports (a copy?): delete all but one, then Refresh. Until then none is put back; the terrain follows {1} all the same.</value></data>
+  <data name="Placement_SeveralWithLot" xml:space="preserve"><value>{0} imports with a lot (layer {1}): keep the site plan only, then Refresh. Until then none is put back; the terrain follows {2} all the same.</value></data>
+  <data name="Placement_Mirrored" xml:space="preserve"><value>The site plan import is mirrored, so Jega can't put it back: mirror it back, then Refresh. The terrain follows {0} all the same.</value></data>
+  <data name="Placement_Follows" xml:space="preserve"><value>The site follows {2}: moved {0:0.00} m, turned {1:0.0}°.</value></data>
+  <data name="Placement_FollowsImport" xml:space="preserve"><value>The site follows the site plan, which had been moved by hand: moved {0:0.00} m, turned {1:0.0}°. From here it follows {2}, and the site plan is only a drawing.</value></data>
+  <data name="Placement_Carried" xml:space="preserve"><value>The site turned with the model (Rotate Project North): moved {0:0.00} m, turned {1:0.0}°. It follows {2} from here.</value></data>
+  <!-- {0}: what the site follows; {1}: km -->
+  <data name="Placement_HeldTooFar" xml:space="preserve"><value>{0} moved {1:N1} km: the site stayed where it was and follows {0} from here.</value></data>
+  <!-- {0}: what the site follows; {1}: its km from the Internal Origin (it lies near the site) -->
+  <data name="Placement_HeldPointOutOfReach" xml:space="preserve"><value>{0} lies {1:N1} km from the Internal Origin, and Jega only lays the site on a point within 10 km of it: the site stayed where it was and follows {0} from here.</value></data>
+  <!-- As the two above, when the site was to follow the site plan moved by hand. {0}: what the site follows; {1}: km -->
+  <data name="Placement_HeldImportTooFar" xml:space="preserve"><value>The site plan was moved {1:N1} km by hand, too far for the site to follow: the site stayed where it was and follows {0} from here.</value></data>
+  <data name="Placement_HeldImportOutOfReach" xml:space="preserve"><value>The site plan lies {1:N1} km from the Internal Origin, and Jega only lays the site on a point within 10 km of the Internal Origin: the site stayed where it was and follows {0} from here.</value></data>
+  <!-- {0}: what the site follows; {1}: km from the Internal Origin; {2}: the point to choose (AnchoredPlace.BackTo) -->
+  <data name="Placement_HeldOutOfReach" xml:space="preserve"><value>The site lies {1:N1} km from the Internal Origin, and Jega only moves it to a point within 10 km of the Internal Origin: it stayed where it was and doesn't follow {0}. Choose {2} in Settings &gt; Georeference to lay it there.</value></data>
+  <data name="Placement_CoordinatesLost" xml:space="preserve"><value>The project's shared coordinates no longer place the address (another system, or over 10 km out): the site stayed where it was and follows the Project Base Point from here. When the coordinates fit again, Refresh lays it on them.</value></data>
+  <!-- {0}: what the site follows (Location_Anchor*, Placement_PointShared) -->
+  <data name="Placement_ImportPutBack" xml:space="preserve"><value>The site plan had been moved or turned by hand: put back. It is only a drawing; the site moves with {0} (Settings &gt; Georeference).</value></data>
+  <data name="Placement_PointShared" xml:space="preserve"><value>the shared coordinates</value></data>
   <!-- Real coordinates given to the project (Georeference) -->
   <data name="Placement_OtherSystem" xml:space="preserve"><value>The project's shared coordinates are another system (System 34, or a surveyor's). Jega doesn't change them. Turn Manual georeference on, and adjust the site's position and rotation by hand.</value></data>
   <!-- A new address's origin. {0} E, {1} N (m) -->
   <data name="Placement_OriginMoved" xml:space="preserve"><value>The project's origin (Project Base Point) has moved to the new address.</value></data>
   <data name="Placement_ManualOn" xml:space="preserve"><value>Manual georeference is on (Settings > Georeference): the project's coordinates are left as they are.</value></data>
+  <!-- Load from Address, nothing to go by (AddressMove.Landing). {0}: the point (Location_Anchor*) -->
+  <data name="Placement_LandedOnBase" xml:space="preserve"><value>{0} lies over 10 km from the Project Base Point, too far to lay the site on: it is laid on the Project Base Point and follows {0} from here.</value></data>
+  <data name="Placement_LandedOnBaseOut" xml:space="preserve"><value>{0} lies over 10 km from the Internal Origin, too far out to lay the site on: it is laid on the Project Base Point and follows {0} from here.</value></data>
+  <data name="Placement_LandedOnOrigin" xml:space="preserve"><value>{0} lies over 10 km from the Internal Origin, too far out to lay the site on: it is laid on the Internal Origin and follows {0} from here.</value></data>
+  <data name="Placement_LandedOnOriginBothOut" xml:space="preserve"><value>{0} and the Project Base Point both lie over 10 km from the Internal Origin, too far out to lay the site on: it is laid on the Internal Origin and follows {0} from here.</value></data>
   <data name="Placement_FitsCoordinates" xml:space="preserve"><value>Placed by the project's own coordinates; they weren't changed.</value></data>
   <data name="Placement_BackOnCoordinates" xml:space="preserve"><value>The site plan is back on its coordinates.</value></data>
   <data name="Placement_OriginNotOurs" xml:space="preserve"><value>The project's coordinates are another system (the old origin isn't in them), so they weren't moved.</value></data>
   <data name="Placement_Georeferenced" xml:space="preserve"><value>The project has real coordinates now (ETRS89/UTM32): the address point is E {0:N2}, N {1:N2}. Nothing moved.</value></data>
   <data name="Placement_GeoreferenceFailed" xml:space="preserve"><value>The project couldn't be given real coordinates (ETRS89/UTM32) (Revit didn't place them as expected): left as they are. Please report this.</value></data>
-  <!-- Settings > Georeference, only when the site plan was moved off its place (Status) -->
-  <data name="Placement_MovedByHand" xml:space="preserve"><value>Moved by hand, {0:0.0} m and {1:0.0}° from {2}.</value></data>
-  <data name="Placement_MovedByHandShared" xml:space="preserve"><value>Moved by hand: {0:0.0} m and {1:0.0}° off its coordinates. Refresh puts it back.</value></data>
+  <!-- Settings > Georeference, only when the site isn't on its point (Status). {2}: the point -->
+  <data name="Placement_MovedByHand" xml:space="preserve"><value>The site lies {0:0.0} m and {1:0.0}° from {2} and follows the point from there.</value></data>
+  <!-- The same over 10 km (a site held far from the point). {0}: km -->
+  <data name="Placement_MovedByHandKm" xml:space="preserve"><value>The site lies {0:N1} km and {1:0.0}° from {2} and follows the point from there.</value></data>
+  <data name="Placement_MovedByHandShared" xml:space="preserve"><value>The site lies {0:0.0} m and {1:0.0}° from the Project Base Point: the project's shared coordinates don't place the address.</value></data>
   <!-- Settings OK: an anchor changed (MoveSiteTo) -->
   <data name="Placement_NoImportToMove" xml:space="preserve"><value>The site's place is changed: {0}. There is no site plan import to move.</value></data>
   <data name="Placement_Moved" xml:space="preserve"><value>The site plan moved: {0}.</value></data>
   <data name="Placement_Stays" xml:space="preserve"><value>The site plan was already in its place: {0}.</value></data>
+  <!-- {0}: the point (Location_Anchor*); {1}: km from the site -->
+  <data name="Placement_HeldFarAnchor" xml:space="preserve"><value>{0} lies {1:N1} km away: the site stayed where it was and follows {0} from here.</value></data>
 
   <!-- The terrain kept in the model (StoredTerrain): what every command says when there is none -->
   <data name="StoredTerrain_Missing" xml:space="preserve"><value>No terrain in this model yet. Use Load from Address, or Load Terrain CSV File for a terrain of your own.</value></data>
@@ -628,20 +771,22 @@ E.g. floor 10.13 and terrain 9.50 → the terrain sits at −0.63.</value></data
   <!-- The key, when a command fetches (Keys) -->
   <data name="Keys_FileUnreadable" xml:space="preserve"><value>{0}
 
-Fix or delete the file, then enter your Datafordeler key in Settings (Data access).</value></data>
-  <data name="Keys_KeyUnreadable" xml:space="preserve"><value>Your Datafordeler key is stored, but this Windows user can't read it (it was saved by another user, or on another PC). Enter it again in Settings (Data access).</value></data>
+Fix or delete the file, then enter your Datafordeler key in Settings (Jega).</value></data>
+  <data name="Keys_KeyUnreadable" xml:space="preserve"><value>Your Datafordeler key is stored, but this Windows user can't read it (it was saved by another user, or on another PC). Enter it again in Settings (Jega).</value></data>
   <data name="Keys_Needed" xml:space="preserve"><value>Jega needs your Datafordeler key</value></data>
   <data name="Keys_OpenSettings" xml:space="preserve"><value>Open Settings</value></data>
-  <data name="Keys_OpenSettingsNote" xml:space="preserve"><value>Enter the key under Data access and press OK. Then Jega carries on.</value></data>
+  <data name="Keys_OpenSettingsNote" xml:space="preserve"><value>Enter the key under Jega and press OK. Then Jega carries on.</value></data>
   <data name="Keys_GetKey" xml:space="preserve"><value>Get a key at datafordeler.dk</value></data>
   <data name="Keys_GetKeyNote" xml:space="preserve"><value>It's free. Opens datafordeler.dk in your browser, and Settings here to paste the key into. Then Jega carries on.</value></data>
-  <data name="Keys_NoKey" xml:space="preserve"><value>Enter your Datafordeler API key in Settings (Data access) first. It's free: datafordeler.dk > Log på Datafordeleren (log in) > Datafordeler Administration > IT-systemer > Opret (create) > API-Keys > Opret.</value></data>
+  <data name="Keys_NoKey" xml:space="preserve"><value>Enter your Datafordeler API key in Settings (Jega) first. It's free: datafordeler.dk > Log på Datafordeleren (log in) > Datafordeler Administration > IT-systemer > Opret (create) > API-Keys > Opret.</value></data>
 
   <!-- A command stopped by a failure it didn't foresee (JegaCommand, Ui.Failed). Title {0}: the error's message. The path
        as written, not the user's own folder: a screenshot of it shows no Windows user name -->
   <data name="Failed_Title" xml:space="preserve"><value>Jega stopped unexpectedly: {0}</value></data>
   <data name="Failed_Content" xml:space="preserve"><value>The details are written to %APPDATA%\Jega\jega.log. Feel free to report it on GitHub with the file attached, but look through it first for clients' addresses and paths.</value></data>
   <data name="Failed_OpenFolder" xml:space="preserve"><value>Open the folder</value></data>
+  <!-- A failure a window didn't foresee (Ui.Unexpected). {0}: the error's message; its type only in the log; {1}: Core's advice (FetchAdvice.Jega) -->
+  <data name="Unexpected" xml:space="preserve"><value>Something unexpected went wrong: {0}. {1}</value></data>
   <!-- Who made Jega, as About names them: one name for every language (no Danish copy), filled in before release. -->
   <data name="Author" xml:space="preserve"><value>Shamer Askandar</value></data>
   <!-- About (AboutCommand): Content {0} is the data's credit (SiteFetcher.Credit), {1} the author (Author). Its footer,
@@ -679,4 +824,21 @@ Fix or delete the file, then enter your Datafordeler key in Settings (Data acces
   <!-- Field checks: {0} is the field's label -->
   <data name="Check_WholeNumber" xml:space="preserve"><value>{0}: a whole number.</value></data>
   <data name="Check_Number" xml:space="preserve"><value>{0}: a number, e.g. 2.5.</value></data>
+
+  <!-- The Plandata window (SiteFactsCommand, SiteFactsWindow): WindowTitle {0} the address; Failed {0} why; Fetched {0} the date
+       and time (dd.mm.yyyy hh:mm). The sheet's own texts are Jega.Core's (Site_*). -->
+  <data name="SiteFacts_LoadFirst" xml:space="preserve"><value>The project has no site facts yet. Run Load from Address (also if the project was loaded with an older Jega): it fetches them with the lot and keeps them in the model.</value></data>
+  <data name="SiteFacts_Unreadable" xml:space="preserve"><value>The site facts in the model were written by another version of Jega and can't be read: run Load from Address again.</value></data>
+  <data name="SiteFacts_FetchedAgain" xml:space="preserve"><value>Fetched again, shown here only: Load from Address keeps the site facts in the model.</value></data>
+  <data name="SiteFacts_WindowTitle" xml:space="preserve"><value>Plandata: {0}</value></data>
+  <data name="SiteFacts_Fetching" xml:space="preserve"><value>Fetching from Plandata.dk and Datafordeleren …</value></data>
+  <data name="SiteFacts_Cancelled" xml:space="preserve"><value>Cancelled. Fetch Again to try once more.</value></data>
+  <data name="SiteFacts_Failed" xml:space="preserve"><value>Nothing fetched: {0}</value></data>
+  <data name="SiteFacts_Copy" xml:space="preserve"><value>Copy</value></data>
+  <data name="SiteFacts_Copied" xml:space="preserve"><value>Copied: the overview, the NB lines and the links as text.</value></data>
+  <data name="SiteFacts_Indicative" xml:space="preserve"><value>Fetched automatically from public registers. Indicative: check in the sources before it is used.</value></data>
+  <data name="SiteFacts_CopyFailed" xml:space="preserve"><value>The clipboard is busy: press Copy again.</value></data>
+  <data name="SiteFacts_FetchAgain" xml:space="preserve"><value>Fetch Again</value></data>
+  <data name="SiteFacts_Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="SiteFacts_Close" xml:space="preserve"><value>Close</value></data>
 </root>
